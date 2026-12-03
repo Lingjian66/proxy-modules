@@ -11,7 +11,8 @@
 
 | 模块 | 说明 | raw 链接 |
 |---|---|---|
-| 全部模块合集 | 微博 v2 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版，一条链接导入全部；代价是只能整组启用/停用，不能按 App 单独开关 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
+| 合集精简版（Nextin 用这个） | 微博 v2 + 酷安 + 懂车帝 v2，仅 6 个解密域名。Surge 大合集在 Nextin 里会拖慢全局并误伤锁证书 App（2026-12-03 实测），已剔除 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-lite.sgmodule |
+| 全部模块合集（仅 Shadowrocket 用） | 微博 v2 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版；代价是只能整组启用/停用，不能按 App 单独开关。**不要在 Nextin 里导入这个** | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
 
 ## 单个模块（按 App 单独管理时用）
 
