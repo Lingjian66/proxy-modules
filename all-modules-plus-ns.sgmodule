@@ -1,0 +1,73 @@
+#!name=主流版·无脚本（去开屏接口版）
+#!desc=在精简版（微博+酷安+懂车帝）基础上，从 Surge 大合集里只抽取简实际在用的主流 App 条目：淘宝/天猫/菜鸟/闲鱼、京东、拼多多、美团/美团外卖、饿了么、飞猪、携程、滴滴、12306、豆瓣、知乎、米家/小米商城、转转、得物、大麦、CSDN、B站脚本。微信/支付宝/银行/运营商域名一律不碰。2026-12-03 定制。无脚本版：Nextin 的脚本引擎会把微博（19 条脚本全压在 api.weibo.cn）拖死、购物 App 拖慢，故只保留 reject 类重写+规则做接口级去开屏，不跑任何脚本。
+#!author=Muse（合并自本仓库各模块）
+#!date=2026-12-03
+
+[Rule]
+# 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,bootrealtime.uve.weibo.com,REJECT
+
+DOMAIN,ib-hl.snssdk.com,REJECT,pre-matching
+DOMAIN,ib.snssdk.com,REJECT,pre-matching
+
+DOMAIN,ad.12306.cn,DIRECT
+DOMAIN-SUFFIX,iyes.youku.com,REJECT
+
+[URL Rewrite]
+# 开屏实时接口：与规则层双保险，返回空字典让 App 直接跳过
+^https?://bootrealtime\.uve\.weibo\.com/v\d/ad/realtime - reject-dict
+^https?://api\.weibo\.cn/2/ad/preload - reject-dict
+# yisaings 原有广告素材/监测拦截，原样保留
+^https://adimg\.uve\.weibo\.com _ reject
+^https://ad\.us\.sinaimg\.cn _ reject
+^https://kadmimage\.biz\.weibo\.com/ad/ _ reject
+^https://sdkmonitor\.biz\.weibo\.com _ reject
+^https://sdkclick\.biz\.weibo\.com _ reject
+^https://sdkaction\.biz\.weibo\.com _ reject
+^https://tg-v\.jd\.com _ reject
+^https://ef-dongfeng\.tanx\.com _ reject
+
+^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch reject-200
+
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.cbu\.app\.homepage\.startup - reject-200
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ - reject-200
+^https?:\/\/iyes\.youku\.com\/uts/v\d\/start - reject-200
+^https?:\/\/app-gw\.csdn\.net\/silkroad-api\/api\/v\d\/assemble\/list\/pub\/channel\/app_open_screen_ad - reject-200
+^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash - reject-200
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* - reject-200
+https?://res\.xiaojukeji\.com\/resapi\/activity\/mget - reject-200
+https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) - reject-200
+^https:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/ - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get - reject-200
+^https?:\/\/elemecdn.com\/.+\/sitemap - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/640\/h\/\d{3,4} - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/750\/h\/\d{3,4} - reject-200
+^https?:\/\/fuss10.elemecdn.com\/.+.mp4 - reject-200
+^https?:\/\/www1.elecfans.com\/www\/delivery\/ - reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.allresource - reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.availablesplashstrategies - reject-200
+^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage - reject-200
+^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/\w+\.(gif|jpg|jpg\.webp)$ - reject-200
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) - reject-200
+^https?:\/\/p\d\.meituan\.net\/(bizad|wmbanner)\/\w+\.jpg - reject-200
+^https?:\/\/p\d\.meituan\.net\/movie\/\w+\.jpg\?may_covertWebp - reject-200
+^https?:\/\/img\.meituan\.net\/(bizad|brandCpt)\/\w+\.(png|jpg) - reject-200
+^https?:\/\/.*\.meituan\.com\/api\/v\d\/(openscreen\?ad|appstatus\?ad|loadInfo\?|startpicture) - reject-200
+^http:\/\/s3plus\.meituan\.net\/.*\/brandcpt-vedio\/.*\?time - reject-200
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation - reject-200
+^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash - reject-200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get - reject-200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.fc\.resource\.tacdata\.get - reject-200
+^https:\/\/ma-adx\.ctrip\.com\/_ma\.gif - reject-200
+^https:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare - reject-200
+^https?:\/\/api\.m\.mi\.com\/v1\/app\/start - reject-200
+^https?:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/skywheel\/mishop\/splash - reject-200
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads - reject-200
+^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo - reject-200
+
+
+[MITM]
+hostname = %APPEND% api.weibo.cn, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com, sdkapp.uve.weibo.com, api.coolapk.com, acs.m.goofish.com, g-acs.m.goofish.com, iyes.youku.com, home.mi.com, shop-api.retail.mi.com, guide-acs.m.taobao.com, api.m.jd.com, app-gw.csdn.net, cn-acs.m.cainiao.com, ad.12306.cn, api.m.mi.com, app.zhuanzhuan.com, peisongapi.meituan.com, img.meituan.net, acs.m.taobao.com, www.meituan.com, app.dewu.com, api.zhihu.com, res.xiaojukeji.com, elemecdn.com, fuss10.elemecdn.com, www1.elecfans.com, api.douban.com, s3plus.meituan.net, flowplus.meituan.net, p*.meituan.net, wmapi.meituan.com, ma-adx.ctrip.com, mbd.baidu.com, app.bilibili.com, app.biliapi.net
