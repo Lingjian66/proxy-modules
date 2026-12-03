@@ -7,7 +7,13 @@
 - **Nextin**：设置 → HTTPS 重写 (MitM) → 导入重写规则 → 在 URL 栏粘贴下面的 raw 链接 → 读取 URL → 导入。
 - **Shadowrocket**：配置 → 模块 → 新建模块 → 粘贴 raw 链接。
 
-## 模块清单
+## ⭐ 合集版（推荐，一次导入）
+
+| 模块 | 说明 | raw 链接 |
+|---|---|---|
+| 全部模块合集 | 微博 v2 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版，一条链接导入全部；代价是只能整组启用/停用，不能按 App 单独开关 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
+
+## 单个模块（按 App 单独管理时用）
 
 | 模块 | 说明 | raw 链接 |
 |---|---|---|
