@@ -1,0 +1,6 @@
+#!name=拼多多图片加速
+#!desc=2026-11-25 代理日志实测：拼多多图片域名 img-1.pddpic.com 走 QUIC（UDP/443）加载时，被现有规则 AND,((DEST-PORT,443),(PROTOCOL,UDP)),REJECT 全量拒绝（该拒绝行不在 v9 配置本体里，疑似来自某个已启用模块），App 在 5 秒内重试约 10 次才回退 TCP，图片因此变慢。本模块把 pddpic.com 的 UDP 与 TCP 流量按域名提前命中 DIRECT，放行它自家的 QUIC 直连，不再触发重试；只针对 pddpic.com，其他 App 的 QUIC 拒绝策略不受影响。纯分流规则，无脚本、无 MITM，可随时取消勾选停用。若装后日志里 pddpic 仍显示 REJECT，说明模块优先级不够，需要再调整模块顺序或定位拒绝规则所在模块。
+
+[Rule]
+AND,((DOMAIN-SUFFIX,pddpic.com),(PROTOCOL,UDP)),DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT

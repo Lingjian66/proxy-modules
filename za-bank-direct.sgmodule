@@ -1,0 +1,10 @@
+#!name=众安银行直连
+#!desc=第二版（2026-11-25 晚）：第一版把众安域名家族改走「香港节点」组后，日志确认规则已生效（zajourney.com、za.group 均命中模块规则），但 App 仍提示网络不稳定，且日志中有一条显示香港节点组的实际落点仍挂着 Cliproxy 的名字，该组状态不清爽。按简的判断改走 DIRECT：众安服务器在香港，内地直连香港路径短、且不经过任何代理落点，银行 App 的网络环境检测也最容易通过。本模块把 zajourney.com、zainvest.group、za.group、zaticdn.com、za.bank 五个家族及疑似服务器 IP 103.129.255.221 全部按名 DIRECT。纯分流规则，无脚本、无 MITM。启用前请先删除第一版「众安银行加速」模块，避免两个模块同时存在。注意：众安看到的出口将是你的内地真实 IP（与关闭 VPN 时一致）。
+
+[Rule]
+DOMAIN-SUFFIX,zajourney.com,DIRECT
+DOMAIN-SUFFIX,zainvest.group,DIRECT
+DOMAIN-SUFFIX,za.group,DIRECT
+DOMAIN-SUFFIX,zaticdn.com,DIRECT
+DOMAIN-SUFFIX,za.bank,DIRECT
+IP-CIDR,103.129.255.221/32,DIRECT,no-resolve

@@ -1,0 +1,8 @@
+#!name=懂车帝去开屏 v2
+#!desc=实验版：精确拦截字节广告初始化主机 ib-hl.snssdk.com / ib.snssdk.com（2026-11-11 本机冷启动日志定位）。无脚本、无MITM。若懂车帝打开后无网络/卡启动页，立即停用本模块即可恢复。
+#!author=Muse
+#!date=2026-11-11
+
+[Rule]
+DOMAIN,ib-hl.snssdk.com,REJECT,pre-matching
+DOMAIN,ib.snssdk.com,REJECT,pre-matching

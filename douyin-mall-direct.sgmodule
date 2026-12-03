@@ -1,0 +1,8 @@
+#!name=抖音商城直连加速
+#!desc=补齐 v9 配置规则集漏掉的抖音电商域名（ecombdimg 商品图、jinritemai 商城平台、bytedtos 图片/视频 CDN）。这些域名原本只能靠 GEOIP 兜底直连，要先经国外代理 DNS 解析，既慢又容易被 CDN 分配到外地节点；改为按域名直接命中 DIRECT 后，走配置里的国内 direct-dns-server（阿里/DNSPod）解析，拿就近 CDN 节点。纯分流规则，无脚本、无 MITM，可随时取消勾选停用。
+
+[Rule]
+DOMAIN-SUFFIX,ecombdimg.com,DIRECT
+DOMAIN-SUFFIX,jinritemai.com,DIRECT
+DOMAIN-SUFFIX,ibytedtos.com,DIRECT
+DOMAIN-SUFFIX,bytedtos.com,DIRECT

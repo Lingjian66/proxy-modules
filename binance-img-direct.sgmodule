@@ -1,0 +1,5 @@
+#!name=币安图片直连
+#!desc=static.bscdnweb.com 是币安的静态资源域名之一，走国内 CDN（白山云，节点在国内）。它原本在 v9 配置里没有任何专门规则，只能掉到 FINAL 跟着首页节点绕国外一圈再回来拿图，图片因此变慢。改为按域名直接命中 DIRECT 后，走国内 DNS 解析、就近拿国内 CDN 节点。纯分流规则，无脚本、无 MITM，可随时取消勾选停用；币安主站与交易接口不受影响，照旧走自选节点。
+
+[Rule]
+DOMAIN-SUFFIX,bscdnweb.com,DIRECT

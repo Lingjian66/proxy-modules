@@ -1,1 +1,27 @@
 # proxy-modules
+
+简的代理模块库：Shadowrocket / Nextin（星岛梦）通用 `.sgmodule` 模块集中存放，一处更新、处处导入。
+
+## 导入方式
+
+- **Nextin**：设置 → HTTPS 重写 (MitM) → 导入重写规则 → 在 URL 栏粘贴下面的 raw 链接 → 读取 URL → 导入。
+- **Shadowrocket**：配置 → 模块 → 新建模块 → 粘贴 raw 链接。
+
+## 模块清单
+
+| 模块 | 说明 | raw 链接 |
+|---|---|---|
+| 微博去开屏修复版 v2 | 微博开屏三层拦截 + 信息流分段广告过滤（2026-12-01 修复版） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/weibo-nosplash-v2.sgmodule |
+| 酷安净化（墨鱼版脚本） | 酷安开屏/信息流/评论广告净化 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/coolapk-purify.sgmodule |
+| 懂车帝去开屏 v2 | 懂车帝开屏广告拦截 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/dongchedi-nosplash-v2.sgmodule |
+| Surge 去开屏（移动修复版） | 通用去开屏合集，已剔除全部 10086 条目（原版会打死中国移动 App 账户接口） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/surge-nosplash-mobile-fix.sgmodule |
+| 众安银行直连 | ZA Bank 全部域名 + 固定 IP 直连（走代理会打不开/巨慢） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/za-bank-direct.sgmodule |
+| 币安图片直连 | bscdnweb.com 国内 CDN 直连加速（仅图片，主站仍需代理） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/binance-img-direct.sgmodule |
+| 抖音商城直连加速 | 抖音商城图片/CDN 域名直连 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/douyin-mall-direct.sgmodule |
+| 拼多多图片加速 | pddpic.com 直连（含 QUIC 处理） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/pinduoduo-img-direct.sgmodule |
+
+## 维护约定
+
+- 模块有更新时直接改本仓库对应文件并推送，客户端重新导入即生效。
+- 本仓库只放自维护模块；第三方模块（聚合去广告、YouTube Enhance 等）继续用作者原链接订阅，不搬运。
+- 文件内不含任何账号、密码、节点信息。
