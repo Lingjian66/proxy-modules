@@ -1602,7 +1602,8 @@ https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSpl
 # ===== MeiWeiBuYongDeng =====
 ^https?:\/\/capi.mwee.cn\/app-api\/V12\/app\/getstartad - reject-200
 # ===== MaFengWo =====
-^https://mapi.mafengwo.cn\/ad\/get_launch_ad_list\/v2 - reject-200
+# 马蜂窝开屏补强:整个/ad/接口空返回(原仅v2版launch接口)
+^https://mapi\.mafengwo\.cn\/ad\/ - reject-dict
 # ===== MaiDuiDui =====
 ^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert - reject-200
 # ===== manhuaren =====
