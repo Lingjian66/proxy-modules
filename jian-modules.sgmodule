@@ -2102,6 +2102,9 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser - reject-200
 ^https?:\/\/app-api\.yangjibao\.com\/content\/v1\/ad\/config - reject-dict
 # ---- 12306开屏（自维护:广告接口直接空返回,替代脚本版）----
 ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList - reject-dict
+# ---- 智行开屏补强（自维护:携程json版tripAds+ma-adx广告域）----
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/json\/tripAds - reject-dict
+^https?:\/\/ma-adx\.ctrip\.com\/ - reject-dict
 
 [Map Local]
 # ===== 京东健康开屏 =====
