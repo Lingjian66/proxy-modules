@@ -2289,7 +2289,7 @@ Zhihu_27 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/commercial_a
 哔哩哔哩推荐流广告补充_30 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/splash\/(brand\/list|event\/list2?|list|show)(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-splash-ads.js
 哔哩哔哩推荐流广告补充_31 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-feed-ads.js
 # ---- 12306（源: fmz200/wool_scripts Surge/module/split/part1/12306.sgmodule）----
-12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, requires-body=true, timeout=60
+12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/scripts/12306.js, requires-body=true, timeout=60
 # ---- 百度网盘去广告（源: misakayyds/shadowrocket-modules modules/BaiduNetdisk-AdBlock.sgmodule）----
 baidunetdisk.feed = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/cardinfos\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js
 baidunetdisk.kingkong = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-kingkong.js

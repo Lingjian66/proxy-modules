@@ -4,7 +4,8 @@
     "repo": "fmz200/wool_scripts",
     "path": "Surge/module/split/part1/12306.sgmodule",
     "sha256": "a10b863ec770d5224e85e6aa1a03ceba93c7be96eddfd5046d701495a32dda86",
-    "bytes": 750
+    "bytes": 750,
+    "note": "脚本改指自有仓库scripts/12306.js(开屏位0007返回无广告,原版假素材会停品牌页等跳过);同步时勿改回kokoryh原脚本"
   },
   {
     "name": "智行APP",
