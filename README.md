@@ -11,6 +11,7 @@
 
 | 模块 | 说明 | raw 链接 |
 |---|---|---|
+| ⭐ 简用模块合集（一条链接） | 微博 v3 + 酷安 + 懂车帝 + Surge 去开屏 + 众安/币安图片/抖音商城/拼多多直连，自维护模块全并入；以后改完推仓库，Shadowrocket 里点更新模块即可。仅 Shadowrocket，Nextin 不要导入 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/jian-modules.sgmodule |
 | 合集精简版 | 微博 v3 + 酷安 + 懂车帝 v2，仅 6 个解密域名。Surge 大合集在 Nextin 里会拖慢全局并误伤锁证书 App（2026-12-03 实测），已剔除 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-lite.sgmodule |
 | 主流版合集（Nextin 日常用这个） | 精简版 + 从大合集定点抽取的主流 App 条目（淘宝/天猫/菜鸟/闲鱼、京东、拼多多、美团/外卖、饿了么、飞猪、携程、滴滴、12306、豆瓣、知乎、米家/小米商城、转转、得物、大麦、CSDN、B站），共 37 个解密域名；微信/支付宝/银行/运营商域名一律不碰 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-plus.sgmodule |
 | 全部模块合集（仅 Shadowrocket 用） | 微博 v3 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版；代价是只能整组启用/停用，不能按 App 单独开关。**不要在 Nextin 里导入这个** | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
