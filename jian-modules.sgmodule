@@ -1624,8 +1624,8 @@ https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSpl
 # ===== MaKaLong =====
 ^https:\/\/app\.api\.versa-ai\.com\/launch\/ads\? - reject-200
 # ===== MoMo =====
-^https?:\/\/open\.taou\.com\/maimai\/.*ad - reject-dict
-^https?:\/\/api\.taou\.com\/sdk\/.* - reject-dict
+^https?:\/\/open\.taou\.com\/maimai\/launch_ad - reject-dict
+^https?:\/\/api\.taou\.com\/sdk\/global\/splash_ad - reject-dict
 ^https?:\/\/track\.mm\.taou\.com/v\d\/track - reject-200
 # 牛客开屏(自维护)
 ^https?:\/\/(gw|app|api)\.nowcoder\.com\/.*(ad|splash|launch) - reject-dict
