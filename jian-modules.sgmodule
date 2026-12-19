@@ -9,8 +9,8 @@
 # 汽水音乐直连(自维护,防绕代理加载慢)
 DOMAIN-SUFFIX,qishui.com,DIRECT
 DOMAIN-SUFFIX,qishui.douyin.com,DIRECT
-# 领英图片走首页节点(自维护,防直连加载不出)
-DOMAIN-SUFFIX,licdn.com,自选节点（兜底·跟首页）
+# 领英图片直连(自维护,走代理加载不出改直连)
+DOMAIN-SUFFIX,licdn.com,DIRECT
 DOMAIN-SUFFIX,linkedin.com,自选节点（兜底·跟首页）
 # 拉勾直连(自维护,尽量减少代理风险提示)
 DOMAIN-SUFFIX,lagou.com,DIRECT
