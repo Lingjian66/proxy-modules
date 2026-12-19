@@ -1,13 +1,13 @@
 #!name=简用模块合集
-#!desc=简的自维护模块一键合集，一条链接导入、以后改完推仓库点更新即可：微博去开屏修复版 v3（搜索接口不挂脚本）+ 酷安净化 + 懂车帝去开屏 v2 + Surge去开屏（移动修复版，已剔除全部 10086 条目）+ 众安银行直连 + 币安图片直连 + 抖音商城直连 + 拼多多图片直连。第三方模块（哔哩哔哩增强、YouTube Enhance、聚合去广告、Q-Search 等）不并入，继续用作者原链接跟更新。启用本合集后请停用/删除上述同名单独模块，避免重复处理。仅供 Shadowrocket，Nextin 不要导入（解密域名多会拖慢全局）。
-#!author=Muse（合并自本仓库各模块）
-#!date=2026-12-19
+#!desc=自维护8个(微博v3/酷安/懂车帝/Surge去开屏/众安/币安图片/抖音商城/拼多多图片)+第三方9个(12306/智行/百度网盘/知乎/番茄小说/B站增强/RedNote/YouTube Enhance/聚合去广告) | 2026-12-19 | 第三方源见仓库 upstream-sources.json,每周监控同步 | 只供Shadowrocket,勿导入Nextin
+#!author=简 / 小优整合,第三方模块版权归原作者
+#!category=简用合集
+
 
 [Rule]
 # 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,bootrealtime.uve.weibo.com,REJECT
-
 DOMAIN,ib-hl.snssdk.com,REJECT,pre-matching
 DOMAIN,ib.snssdk.com,REJECT,pre-matching
 # ===== 12306 =====
@@ -21,7 +21,6 @@ DOMAIN-SUFFIX,iyes.youku.com,REJECT
 # ===== zhangtongjiayuan =====
 DOMAIN-SUFFIX,innoads.cn,REJECT
 DOMAIN-SUFFIX,adlog-ztjy.szy.cn,REJECT
-
 # 众安银行直连（并入合集）
 DOMAIN-SUFFIX,zajourney.com,DIRECT
 DOMAIN-SUFFIX,zainvest.group,DIRECT
@@ -39,6 +38,1195 @@ DOMAIN-SUFFIX,bytedtos.com,DIRECT
 # 拼多多图片加速（并入合集）
 AND,((DOMAIN-SUFFIX,pddpic.com),(PROTOCOL,UDP)),DIRECT
 DOMAIN-SUFFIX,pddpic.com,DIRECT
+# ---- 百度网盘去广告（源: misakayyds/shadowrocket-modules modules/BaiduNetdisk-AdBlock.sgmodule）----
+# 广告 SDK（日志确认百度网盘 13.36 直连这些域名拉开屏、信息流和视频广告）
+# 百度联盟 MobAds
+DOMAIN,mobads.baidu.com,REJECT,pre-matching
+DOMAIN,mobads-logs.baidu.com,REJECT,pre-matching
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT,pre-matching
+DOMAIN,afd.baidu.com,REJECT,pre-matching
+DOMAIN,afdconf.baidu.com,REJECT,pre-matching
+DOMAIN,als.baidu.com,REJECT,pre-matching
+# 腾讯广点通 GDT（优量汇）
+DOMAIN-SUFFIX,e.qq.com,REJECT,pre-matching
+DOMAIN-SUFFIX,gdt.qq.com,REJECT,pre-matching
+DOMAIN-SUFFIX,gdtimg.com,REJECT,pre-matching
+DOMAIN-SUFFIX,ugdtimg.com,REJECT,pre-matching
+# 穿山甲 Pangle（字节跳动广告 SDK）
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,ctobsnssdk.com,REJECT,pre-matching
+# 快手联盟
+DOMAIN-SUFFIX,adukwai.com,REJECT,pre-matching
+# 聚合广告平台（日志中百度网盘开屏/视频广告竞价请求）
+DOMAIN-SUFFIX,advlion.com,REJECT,pre-matching
+DOMAIN-SUFFIX,vlion.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,beizi.biz,REJECT,pre-matching
+DOMAIN-SUFFIX,1rtb.net,REJECT,pre-matching
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,yunxish.com,REJECT,pre-matching
+DOMAIN-SUFFIX,iggrowth.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,ubixioe.com,REJECT,pre-matching
+DOMAIN-SUFFIX,hubcloud.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,mentamob.com,REJECT,pre-matching
+DOMAIN-SUFFIX,adn-plus.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,66mobi.com,REJECT,pre-matching
+DOMAIN-SUFFIX,adwangmai.com,REJECT,pre-matching
+DOMAIN-SUFFIX,halomobi.com,REJECT,pre-matching
+DOMAIN-SUFFIX,massx.com,REJECT,pre-matching
+# ---- 知乎App去广告（源: app2smile/rules module/zhihu.sgmodule）----
+RULE-SET,https://raw.githubusercontent.com/app2smile/rules/master/rule/zhihu-ad.list,REJECT-DROP
+# ---- 番茄小说去广告（源: QingRex/LoonKissSurge Surge/番茄小说去广告.sgmodule）----
+DOMAIN,zlink.ugsdk.cn,REJECT,extended-matching,pre-matching
+DOMAIN,mon.toutiaocloud.net,REJECT,extended-matching,pre-matching
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT,extended-matching,pre-matching
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT,extended-matching,pre-matching
+DOMAIN,p3-developer.bytemaimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,webcast-open.douyin.com,REJECT,extended-matching,pre-matching
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,log3-applog.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,log5-applog.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,mon11-misc.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,mon3-misc.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,rtlog3-applog.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,rtlog5-applog.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,effect.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,i.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,is-lq.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,is.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,security.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,vas.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,mon.toutiaocloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,abtest3-misc.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,feedback-c.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,gecko3.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,gecko5.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ma.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,minigame3-normal.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,minigame5-normal.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,timon.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,vcs.zijieapi.com,REJECT,extended-matching,pre-matching
+# ---- RedNote小红书（源: ifflagged/Romeo (iab0x00原仓已失效,镜像) Modules/Shadowrocket/iab0x00/RedBook.srmodule）----
+AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
+# ---- YouTube Enhance（源: chiypa/youtube-shadowrocket YouTube.Enhance.Shadowrocket.sgmodule）----
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,ade.googlesyndication.com,REJECT
+DOMAIN,tpc.googlesyndication.com,REJECT
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
+IP-CIDR,111.20.26.186/32,REJECT,no-resolve,pre-matching
+IP-CIDR,112.84.130.73/32,REJECT,no-resolve,pre-matching
+IP-CIDR,116.142.251.100/32,REJECT,no-resolve,pre-matching
+IP-CIDR,116.177.251.215/32,REJECT,no-resolve,pre-matching
+IP-CIDR,120.77.173.114/32,REJECT,no-resolve,pre-matching
+IP-CIDR,123.56.23.22/32,REJECT,no-resolve,pre-matching
+IP-CIDR,14.29.101.160/32,REJECT,no-resolve,pre-matching
+IP-CIDR,14.29.101.168/32,REJECT,no-resolve,pre-matching
+IP-CIDR,14.29.101.169/32,REJECT,no-resolve,pre-matching
+IP-CIDR,182.254.116.116/32,REJECT,no-resolve,pre-matching
+IP-CIDR,203.205.137.89/32,REJECT,no-resolve,pre-matching
+IP-CIDR,218.77.192.51/32,REJECT,no-resolve,pre-matching
+IP-CIDR,38.190.225.166/32,REJECT,no-resolve,pre-matching
+DOMAIN,1500020991.vodplayer.wxamedia.com,REJECT,extended-matching,pre-matching
+DOMAIN,1500022744.vodplayer.wxamedia.com,REJECT,extended-matching,pre-matching
+DOMAIN,1500026601.vodplayer.wxamedia.com,REJECT,extended-matching,pre-matching
+DOMAIN,8le8le.com,REJECT,extended-matching,pre-matching
+DOMAIN,8rn1y79f02-1.algolianet.com,REJECT,extended-matching,pre-matching
+DOMAIN,a0.app.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,aaid.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,abtest-ch.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-api.4pyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-cdn.qingting.fm,REJECT,extended-matching,pre-matching
+DOMAIN,ad-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-download.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-files.4pyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-scope.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-scope.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-splash-tracking.hktvmall.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad-splash.hktvmall.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.12306.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.51wnl.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.api.3g.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.bn.netease.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.bwton.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.cctv.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.cyapi.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.doubleclick.net,REJECT,extended-matching,pre-matching
+DOMAIN,ad.duoduo.link,REJECT,extended-matching,pre-matching
+DOMAIN,ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.iot.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.jia.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.life.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.maoyan.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.partner.gifshow.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.player.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.qingting.fm,REJECT,extended-matching,pre-matching
+DOMAIN,ad.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.richmob.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.shenshiads.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.shunchangzhixing.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.v3mh.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.winrar.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.xunkids.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad4.sina.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adapi.izuiyou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adapi.yynetwk.com,REJECT,extended-matching,pre-matching
+DOMAIN,adash-emas.cn-hangzhou.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,adashbc.ut.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,adashx.m.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,adashxgc.ut.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,adbox.sina.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adc.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adcanvas.com,REJECT,extended-matching,pre-matching
+DOMAIN,adcdn.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adcdn.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,adclick.g.doubleclick.net,REJECT,extended-matching,pre-matching
+DOMAIN,adclick.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,adcolony.com,REJECT,extended-matching,pre-matching
+DOMAIN,addata.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,adeng.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adexp.chinaliftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,adexp.liftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,adexpo.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,adfilter.imtt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,adguanggao.eee114.com,REJECT,extended-matching,pre-matching
+DOMAIN,adimg.uve.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,adjust.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adjust.com,REJECT,extended-matching,pre-matching
+DOMAIN,adks.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adlink-api.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,adlog.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adm.funshion.com,REJECT,extended-matching,pre-matching
+DOMAIN,adm.zhangyuyidong.cn,REJECT,extended-matching,pre-matching
+DOMAIN,admarketing.yahoo.net,REJECT,extended-matching,pre-matching
+DOMAIN,admobile.top,REJECT,extended-matching,pre-matching
+DOMAIN,adreq.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads-api-o.api.leiniao.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-api.twitter.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-img-al.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-img-bak.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-img-qc.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-marketing-vivofs.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads-sdk-api.ranfenghd.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-shopping.shouqianba.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-video-al.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-video-qc.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-vp5.xhscdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.95516.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.adfunlink.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.auctions.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.cup.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads.finance.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.google.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,ads.huantest.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.icloseli.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads.inmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.ishansong.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.linkedin.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.pinterest.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.pubmatic.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.raidrive.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.servebom.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.service.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.v3mh.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.youtube.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads.zhinengxiyifang.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,adscdn.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsdk.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adse.test.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adse.wsa.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adse.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsebs.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsense.google.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adserver.unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,adservice.google.com,REJECT,extended-matching,pre-matching
+DOMAIN,adservice.sigmob.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adserviceretry.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfile.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfilebssdlbig.ali.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfileretry.service.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfs-sdkconfig.heytapimage.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfs.heytapimage.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfs.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,adslvfile.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsmart.konka.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsmartget.datads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adsmind.gdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsmoloco.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsp.xunlei.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstat.izuiyou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstextview.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstore-1252524079.file.myqcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstore-index-1252524079.file.myqcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstrategy.biz.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstudio-assets.scdn.co,REJECT,extended-matching,pre-matching
+DOMAIN,adtago.s3.amazonaws.com,REJECT,extended-matching,pre-matching
+DOMAIN,adtrack.quark.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adtracker.adfunlink.com,REJECT,extended-matching,pre-matching
+DOMAIN,adtracker.medproad.com,REJECT,extended-matching,pre-matching
+DOMAIN,adui.tg.meitu.com,REJECT,extended-matching,pre-matching
+DOMAIN,adv-api.shenshiads.com,REJECT,extended-matching,pre-matching
+DOMAIN,adv.sec.intl.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,adv.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,advice-ads.s3.amazonaws.com,REJECT,extended-matching,pre-matching
+DOMAIN,adview.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adx-ad.smart-tv.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adx-api.jinmo.tech,REJECT,extended-matching,pre-matching
+DOMAIN,adx-bj-req.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-bj.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-cn.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-drcn.op.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-os.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-os.bridgeoos.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-saas.advlion.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-strategy-api-cn.statisticslinks.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.ads.heytapmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.ads.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx.appsdk.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adx.sogaha.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adx.tuia.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adxlog-adnet.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adxlog.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adxserver.ad.cmvideo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,adxstatic.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,aegis.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,aem.dentsuchina.cn,REJECT,extended-matching,pre-matching
+DOMAIN,afs.googlesyndication.com,REJECT,extended-matching,pre-matching
+DOMAIN,agn.aty.sohu.com,REJECT,extended-matching,pre-matching
+DOMAIN,aiseet.aa.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ali-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,ali-p2p-v2.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,alicoccdncnc-xn.inter.71edge.com,REJECT,extended-matching,pre-matching
+DOMAIN,alicoccdnct-xn.inter.71edge.com,REJECT,extended-matching,pre-matching
+DOMAIN,alltbcsp2p.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,alog.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,alogsus.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,alogus.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,als.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,amdcopen.m.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,an.facebook.com,REJECT,extended-matching,pre-matching
+DOMAIN,analysis.chatglm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,analysis.yozocloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,analytics-api.samsunghealthcn.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.adjust.cn,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.oceanengine.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.pinterest.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.pointdrive.linkedin.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.query.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.rayjump.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.s3.amazonaws.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.tiktok.com,REJECT,extended-matching,pre-matching
+DOMAIN,analytics.woozooo.com,REJECT,extended-matching,pre-matching
+DOMAIN,analyticsengine.s3.amazonaws.com,REJECT,extended-matching,pre-matching
+DOMAIN,analyze.lemurbrowser.com,REJECT,extended-matching,pre-matching
+DOMAIN,android.bugly.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,andrqd.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ap.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,ap.dongqiudi.com,REJECT,extended-matching,pre-matching
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
+DOMAIN,apd-pcdnwxnat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
+DOMAIN,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-ad-data.kajicam.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-ad-product.huxiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-ad.kajicam.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-adservices.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-gd.hiaiabc.com,REJECT,extended-matching,pre-matching
+DOMAIN,api-htp.beizi.biz,REJECT,extended-matching,pre-matching
+DOMAIN,api.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.fu.xcultur.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.htp.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,api.hzsanjiaomao.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.installer.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.jietuhb.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.kingdata.ksyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.shanghailingye.cn,REJECT,extended-matching,pre-matching
+DOMAIN,api.ssp.xcultur.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.statsig.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.touch-moblie.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.yfanads.com,REJECT,extended-matching,pre-matching
+DOMAIN,api5-normal-quic-lf.ixigua.com,REJECT,extended-matching,pre-matching
+DOMAIN,apiyd.my91app.com,REJECT,extended-matching,pre-matching
+DOMAIN,apmplus.volces.com,REJECT,extended-matching,pre-matching
+DOMAIN,app-measurement.com,REJECT,extended-matching,pre-matching
+DOMAIN,appcfg.v.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,applog-perf.uc.cn,REJECT,extended-matching,pre-matching
+DOMAIN,applog.lc.quark.cn,REJECT,extended-matching,pre-matching
+DOMAIN,applog.uc.cn,REJECT,extended-matching,pre-matching
+DOMAIN,applog.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,aspect-upush.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,auction.unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,audid-api.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,audid.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,b1-data.ads.heytapmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,badjs.weixinbridge.com,REJECT,extended-matching,pre-matching
+DOMAIN,baichuan-sdk.alicdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,baichuan-sdk.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,bdad.123pan.cn,REJECT,extended-matching,pre-matching
+DOMAIN,bdapi-ads.realmemobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,bdapi-in-ads.realmemobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,bdapi.ads.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,bdcdncnc.inter.71edge.com,REJECT,extended-matching,pre-matching
+DOMAIN,beacon-api.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,beacon.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,beaconcdn.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,beacons.gvt2.com,REJECT,extended-matching,pre-matching
+DOMAIN,beizi.biz,REJECT,extended-matching,pre-matching
+DOMAIN,bes-mtj.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,bgg.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,bianxian.com,REJECT,extended-matching,pre-matching
+DOMAIN,bid.shanghailingye.cn,REJECT,extended-matching,pre-matching
+DOMAIN,biz.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,bj-td-menta-01-callback.advlion.com,REJECT,extended-matching,pre-matching
+DOMAIN,bj.ad.track.66mobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,books-analytics-events.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,boost-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,bootpreload.uve.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,brandadsstatic.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,browser.events.data.msn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,browser.events.data.msn.com,REJECT,extended-matching,pre-matching
+DOMAIN,browsercfg-drcn.cloud.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,bsrv.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,business-api.tiktok.com,REJECT,extended-matching,pre-matching
+DOMAIN,c.bidtoolads.com,REJECT,extended-matching,pre-matching
+DOMAIN,c.etoolads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,c.evidon.com,REJECT,extended-matching,pre-matching
+DOMAIN,c.gj.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,c.kuaiduizuoye.com,REJECT,extended-matching,pre-matching
+DOMAIN,c.sayhi.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,c2.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,canvas-cdn.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,catalog.fjwhcbsh.com,REJECT,extended-matching,pre-matching
+DOMAIN,cbjs.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,ccc-x.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,ccs.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn-ad.wtzw.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn-ads.oss-cn-shanghai.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn-f.adsmoloco.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn-plugin-sync-upgrade-juui.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.chinaliftoff-creatives.io,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.hpplay.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.iads.unitychina.cn,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.liftoff-creatives.io,REJECT,extended-matching,pre-matching
+DOMAIN,cdn.ynuf.aliapp.org,REJECT,extended-matching,pre-matching
+DOMAIN,cfg.imtt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,chat1.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,chiq-cloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,ck.ads.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,click.chinaliftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,click.googleanalytics.com,REJECT,extended-matching,pre-matching
+DOMAIN,click.liftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,click.oneplus.cn,REJECT,extended-matching,pre-matching
+DOMAIN,click4.chinaliftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,client-upload.cn-shanghai.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,clog.miguvideo.com,REJECT,extended-matching,pre-matching
+DOMAIN,cloooud.com,REJECT,extended-matching,pre-matching
+DOMAIN,cn-api-sec.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,cn-api.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,cn-da.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,cn-tk.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,cnlogs.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,cnlogs.umengcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,cnzz.com,REJECT,extended-matching,pre-matching
+DOMAIN,collect.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,commdata.v.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,commercial.shouji.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,conf.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,config.chsmarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,config.inmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,config.unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,cpc-service-square.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,cpro.baidustatic.com,REJECT,extended-matching,pre-matching
+DOMAIN,crash2.zhihu.com,REJECT,extended-matching,pre-matching
+DOMAIN,crashlyticsreports-pa.googleapis.com,REJECT,extended-matching,pre-matching
+DOMAIN,d.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,d.applvn.com,REJECT,extended-matching,pre-matching
+DOMAIN,da.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,da.statisticslinks.com,REJECT,extended-matching,pre-matching
+DOMAIN,data-sdk-uuid-log.d.meituan.net,REJECT,extended-matching,pre-matching
+DOMAIN,data.ads.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,data.chsmarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,data.mistat.india.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,data.mistat.rus.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,data.mistat.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,datacollection.uve.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,dc.sigmob.cn,REJECT,extended-matching,pre-matching
+DOMAIN,de.ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN,de.tynt.com,REJECT,extended-matching,pre-matching
+DOMAIN,diagnosis.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,dlogs.bwton.com,REJECT,extended-matching,pre-matching
+DOMAIN,dm.toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,domain.aishengji.com,REJECT,extended-matching,pre-matching
+DOMAIN,doubleclick-cn.net,REJECT,extended-matching,pre-matching
+DOMAIN,download.changhong.upgrade2.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,downloadxml.changhong.upgrade2.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,dsp-x.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,dsp.fcbox.com,REJECT,extended-matching,pre-matching
+DOMAIN,dsplog-adnet.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,du-app.cn-hangzhou.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,dualstack-logs.amap.com,REJECT,extended-matching,pre-matching
+DOMAIN,dxp.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,dyp2p-ali.douyucdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,dyp2p-hw.douyucdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,e.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,eclick.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,edge.ads.twitch.tv,REJECT,extended-matching,pre-matching
+DOMAIN,ef-dongfeng.tanx.com,REJECT,extended-matching,pre-matching
+DOMAIN,engine.dcad01.com,REJECT,extended-matching,pre-matching
+DOMAIN,entry.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,errlog.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,errlogos.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,errnewlog.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,errnewlogos.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,et-eus.w.inmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,event.tradplusad.com,REJECT,extended-matching,pre-matching
+DOMAIN,events-drcn.op.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,events.reddit.com,REJECT,extended-matching,pre-matching
+DOMAIN,events.redditmedia.com,REJECT,extended-matching,pre-matching
+DOMAIN,eventv1.leidong.rayenergytech.com,REJECT,extended-matching,pre-matching
+DOMAIN,fancyapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,fclog.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,feed-image.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,file.daihuo.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,firebaselogging-pa.googleapis.com,REJECT,extended-matching,pre-matching
+DOMAIN,flurry.com,REJECT,extended-matching,pre-matching
+DOMAIN,fp-it.fengkongcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,frontend-perf-service.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,fxgate.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,g-adnet.hiaiabc.com,REJECT,extended-matching,pre-matching
+DOMAIN,g-staic.ganjingworld.com,REJECT,extended-matching,pre-matching
+DOMAIN,g.cn.miaozhen.com,REJECT,extended-matching,pre-matching
+DOMAIN,g.dtv.cn.miaozhen.com,REJECT,extended-matching,pre-matching
+DOMAIN,g.fancyapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,g2.ganjing.world,REJECT,extended-matching,pre-matching
+DOMAIN,game.loveota.com,REJECT,extended-matching,pre-matching
+DOMAIN,gdfp.gifshow.com,REJECT,extended-matching,pre-matching
+DOMAIN,gemini.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,geo.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,getui.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ggx.cmvideo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ggx01.miguvideo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ggx03.miguvideo.com,REJECT,extended-matching,pre-matching
+DOMAIN,globalapi.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,google-analytics.com,REJECT,extended-matching,pre-matching
+DOMAIN,googleads.g.doubleclick-cn.net,REJECT,extended-matching,pre-matching
+DOMAIN,googleads.g.doubleclick.net,REJECT,extended-matching,pre-matching
+DOMAIN,googleadservices-cn.com,REJECT,extended-matching,pre-matching
+DOMAIN,googleadservices.com,REJECT,extended-matching,pre-matching
+DOMAIN,googletagservices-cn.com,REJECT,extended-matching,pre-matching
+DOMAIN,gorgon.youdao.com,REJECT,extended-matching,pre-matching
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,grs.dbankcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,grs.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,gslb.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,gvideo.qpic.cn,REJECT,extended-matching,pre-matching
+DOMAIN,gw5.push.mcp.weibo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,gw6.push.mcp.weibo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,h-adashx.ut.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,h.trace.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,h5.analytics.126.net,REJECT,extended-matching,pre-matching
+DOMAIN,h5.hpplay.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,hanlanad.com,REJECT,extended-matching,pre-matching
+DOMAIN,hc-ssp.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,heads-ak.spotify.com.edgesuite.net,REJECT,extended-matching,pre-matching
+DOMAIN,heads-fa.spotify.com,REJECT,extended-matching,pre-matching
+DOMAIN,hexagon-analytics.com,REJECT,extended-matching,pre-matching
+DOMAIN,hlog.bigda.com,REJECT,extended-matching,pre-matching
+DOMAIN,hm.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,hmma.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,hotupgrade.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,houyi.kkmh.com,REJECT,extended-matching,pre-matching
+DOMAIN,hpplay.cdn.cibn.cc,REJECT,extended-matching,pre-matching
+DOMAIN,httpdns.bcelive.com,REJECT,extended-matching,pre-matching
+DOMAIN,httpdns.ocloud.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,hugelog.fcbox.com,REJECT,extended-matching,pre-matching
+DOMAIN,huichuan-mc.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,huichuan.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,huodong.ios.shouji.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,huodong.weibo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,hw-ot-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,hw-p2p-pull.video-voip.com,REJECT,extended-matching,pre-matching
+DOMAIN,hw-p2p.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,hwpub-s01-drcn.cloud.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,hybrid.miniapp.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,hye.comp.360os.com,REJECT,extended-matching,pre-matching
+DOMAIN,hyt.comp.360os.com,REJECT,extended-matching,pre-matching
+DOMAIN,i.l-new.inmobicdn.net,REJECT,extended-matching,pre-matching
+DOMAIN,i.l.inmobicdn.net,REJECT,extended-matching,pre-matching
+DOMAIN,iad.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,iad.g.163.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadcontent.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadctest.qwapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadmoo.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadmusicmat.music.126.net,REJECT,extended-matching,pre-matching
+DOMAIN,iadsdk.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,ifacelog.iqiyi.com,REJECT,extended-matching,pre-matching
+DOMAIN,ifs.tanx.com,REJECT,extended-matching,pre-matching
+DOMAIN,ii.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,image-ad.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,image.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,images.outbrainimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,imdns.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,img-c.heytapimage.com,REJECT,extended-matching,pre-matching
+DOMAIN,img-x.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,img.adnyg.com.w.kunlungr.com,REJECT,extended-matching,pre-matching
+DOMAIN,img2.360buyimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,imp-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,impression-asia.chinaliftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,impression-asia.liftoff.io,REJECT,extended-matching,pre-matching
+DOMAIN,impression.appsflyer.com,REJECT,extended-matching,pre-matching
+DOMAIN,in.treasuredata.com,REJECT,extended-matching,pre-matching
+DOMAIN,init.supersonicads.com,REJECT,extended-matching,pre-matching
+DOMAIN,inner-hw.huazirc.com,REJECT,extended-matching,pre-matching
+DOMAIN,ios.bugly.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,iot-eu-logser.realme.com,REJECT,extended-matching,pre-matching
+DOMAIN,iot-logser.realme.com,REJECT,extended-matching,pre-matching
+DOMAIN,ipv4.kkmh.com,REJECT,extended-matching,pre-matching
+DOMAIN,irc.qubiankeji.com,REJECT,extended-matching,pre-matching
+DOMAIN,ixav-cse.avlyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,iyfbodn.com,REJECT,extended-matching,pre-matching
+DOMAIN,janapi.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,jiguang.cn,REJECT,extended-matching,pre-matching
+DOMAIN,jp.ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN,jpush.cn,REJECT,extended-matching,pre-matching
+DOMAIN,jpush.html5.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,jpush.io,REJECT,extended-matching,pre-matching
+DOMAIN,jswebcollects.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,kde.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,kepler.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,kl.67it.com,REJECT,extended-matching,pre-matching
+DOMAIN,klink.volceapplog.com,REJECT,extended-matching,pre-matching
+DOMAIN,knicks.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,ks-p2p-v2.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,ks-p2p.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,ks.ferlytc.com,REJECT,extended-matching,pre-matching
+DOMAIN,ks.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,kwpush.kuwo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,l6.fancyapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,launcher.smart-tv.cn,REJECT,extended-matching,pre-matching
+DOMAIN,launcherimg.smart-tv.cn,REJECT,extended-matching,pre-matching
+DOMAIN,lf-event-manager.oceanengine.com,REJECT,extended-matching,pre-matching
+DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,lftxali.fancyapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,lh3.googleadsserving.cn,REJECT,extended-matching,pre-matching
+DOMAIN,litchiads.com,REJECT,extended-matching,pre-matching
+DOMAIN,live-api.hktvmall.com,REJECT,extended-matching,pre-matching
+DOMAIN,liveats-vod.video.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
+DOMAIN,livemonitor.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,livep.l.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,lives.l.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,lives.l.ott.video.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,livewebbs2pcdn.msstatic.com,REJECT,extended-matching,pre-matching
+DOMAIN,lm10111.jtrincc.cn,REJECT,extended-matching,pre-matching
+DOMAIN,loading-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-api-mn.huxiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-api.huxiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-api.pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-api.pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-auth.zztfly.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-report.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-sdk.gifshow.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-sdk.ksapisrv.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-upload-os.hoyoverse.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-upload.mihoyo.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-verify.dutils.com,REJECT,extended-matching,pre-matching
+DOMAIN,log-verify.hiaiabc.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.aispeech.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.amemv.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.appstore3.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,log.avlyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.byteoversea.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.fc.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.iflytek.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.ireader.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.kuwo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,log.pinterest.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.popin.cc,REJECT,extended-matching,pre-matching
+DOMAIN,log.stat.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.tagtic.cn,REJECT,extended-matching,pre-matching
+DOMAIN,log.tbs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.vcgame.cn,REJECT,extended-matching,pre-matching
+DOMAIN,log.web.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,log1.cmpassport.com,REJECT,extended-matching,pre-matching
+DOMAIN,logbak.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,logrcv.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,logrcv.yunxish.com,REJECT,extended-matching,pre-matching
+DOMAIN,logs-bigdata.yeehaw.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,logs.amap.com,REJECT,extended-matching,pre-matching
+DOMAIN,logservice.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,logservice1.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,logtj.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,logupdate.avlyun.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,logv2.ireader.com,REJECT,extended-matching,pre-matching
+DOMAIN,logwebs.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,lookup.api.bsb.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,luimg.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,m-adnet.hiaiabc.com,REJECT,extended-matching,pre-matching
+DOMAIN,m.ad.zhangyue.com,REJECT,extended-matching,pre-matching
+DOMAIN,m.atm.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,m.shenshiads.com,REJECT,extended-matching,pre-matching
+DOMAIN,m1.ad.10010.com,REJECT,extended-matching,pre-matching
+DOMAIN,mapi.m.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,masdkv6.3g.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,mazu.m.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,mbdlog.iqiyi.com,REJECT,extended-matching,pre-matching
+DOMAIN,medproad.com,REJECT,extended-matching,pre-matching
+DOMAIN,metrics.data.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,metrics.icloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,metrics.mzstatic.com,REJECT,extended-matching,pre-matching
+DOMAIN,metrics2.data.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,metrika.yandex.ru,REJECT,extended-matching,pre-matching
+DOMAIN,mi.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,miav-cse.avlyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,micro-xdb.com,REJECT,extended-matching,pre-matching
+DOMAIN,mini-prog-drm.vodplayvideo.net,REJECT,extended-matching,pre-matching
+DOMAIN,mission-pub.smart-tv.cn,REJECT,extended-matching,pre-matching
+DOMAIN,miui-fxcse.avlyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,mlog.bigda.com,REJECT,extended-matching,pre-matching
+DOMAIN,mnqlog.ldmnq.com,REJECT,extended-matching,pre-matching
+DOMAIN,moatads.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads-logs.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobaliyun.res.mgtv.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobile.da.mgtv.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobile.events.data.microsoft.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobilead.kuwo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,mobilelog.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobilelog.upqzfile.com,REJECT,extended-matching,pre-matching
+DOMAIN,monitor-ads-test.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,monitor-uu.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,monitor.adxsenmeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,monitor.music.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,monitor.uu.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,monsetting.toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,mores.toponad.com,REJECT,extended-matching,pre-matching
+DOMAIN,mpcfg.fancydsp.com,REJECT,extended-matching,pre-matching
+DOMAIN,ms.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,ms.applvn.com,REJECT,extended-matching,pre-matching
+DOMAIN,ms4.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,ms4.applvn.com,REJECT,extended-matching,pre-matching
+DOMAIN,msdk.voiceads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,msg-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,mssdk.volces.com,REJECT,extended-matching,pre-matching
+DOMAIN,mtj.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,nadvideo2.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,newvoice.chiq5.smart-tv.cn,REJECT,extended-matching,pre-matching
+DOMAIN,nex.163.com,REJECT,extended-matching,pre-matching
+DOMAIN,nmetrics.samsung.com,REJECT,extended-matching,pre-matching
+DOMAIN,notes-analytics-events.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,notify.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,nsclick.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,o-sdk.mediation.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,o2o.api.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,offerwall.yandex.net,REJECT,extended-matching,pre-matching
+DOMAIN,ogads-pa.clients6.google.com,REJECT,extended-matching,pre-matching
+DOMAIN,omgmta.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,open-set-api.shenshiads.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.e.kuaishou.cn,REJECT,extended-matching,pre-matching
+DOMAIN,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.kuaishouzt.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.kwaizt.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,openadapi.fancydsp.com,REJECT,extended-matching,pre-matching
+DOMAIN,optimus-ads.amap.com,REJECT,extended-matching,pre-matching
+DOMAIN,orbit.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,oss.cdn.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,oth.eve.mdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,oth.str.mdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,otheve.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,outlookads.live.com,REJECT,extended-matching,pre-matching
+DOMAIN,p.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,p.s.360.cn,REJECT,extended-matching,pre-matching
+DOMAIN,p1-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p1-lm.adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,p2-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p2-lm.adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,p2pchunk-table.douyucdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,p2plive-ali.douyucdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,p2pupdate.gamedl.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,p2pupgrade.gamedl.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p3-lm.adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p6-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,p66-ad.adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,pagead2.googleadservices.com,REJECT,extended-matching,pre-matching
+DOMAIN,pagead2.googlesyndication.com,REJECT,extended-matching,pre-matching
+DOMAIN,pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
+DOMAIN,paster-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,pay.sboot.cn,REJECT,extended-matching,pre-matching
+DOMAIN,pcdn.xmcdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,pcdn.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,pcm-img.zhls.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT,extended-matching,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,pica-a-display.diwodiwo.xyz,REJECT,extended-matching,pre-matching
+DOMAIN,pica-ad-api.diwodiwo.xyz,REJECT,extended-matching,pre-matching
+DOMAIN,pig.pupuapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,pin.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,pixon.ads-pixiv.net,REJECT,extended-matching,pre-matching
+DOMAIN,pkoplink.com,REJECT,extended-matching,pre-matching
+DOMAIN,pl.cp31.ott.cibntv.net,REJECT,extended-matching,pre-matching
+DOMAIN,plbslog.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,pms.mb.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,policy.video.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
+DOMAIN,pos.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,prod-mediate-events.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,prom-sdkv2.jysper.net,REJECT,extended-matching,pre-matching
+DOMAIN,promotion-partner.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,proxy.advp.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,public.gdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,q.i.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,qcwx.medproad.com,REJECT,extended-matching,pre-matching
+DOMAIN,qmlog.baertt.com,REJECT,extended-matching,pre-matching
+DOMAIN,qn-cdnfile1pcdn.msstatic.com,REJECT,extended-matching,pre-matching
+DOMAIN,qqdata.ab.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,recmd-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,recommend-drcn.hms.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,report.dxunion.cn,REJECT,extended-matching,pre-matching
+DOMAIN,report.tencentmusic.com,REJECT,extended-matching,pre-matching
+DOMAIN,report.tv.kohesport.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,res.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,res1.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,res1.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,res2.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,res3.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,resolve.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,resource-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,review.gdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,rlog.popin.cc,REJECT,extended-matching,pre-matching
+DOMAIN,rms-drcn.platform.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,roi.soulapp.cn,REJECT,extended-matching,pre-matching
+DOMAIN,rp.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,rps.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,rpt.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,rt.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,rt.applvn.com,REJECT,extended-matching,pre-matching
+DOMAIN,rtb.adxsenmeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,rtb.voiceads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,s.amazon-adsystem.com,REJECT,extended-matching,pre-matching
+DOMAIN,s1.cdn-sg.advlion.com,REJECT,extended-matching,pre-matching
+DOMAIN,s8t.teads.tv,REJECT,extended-matching,pre-matching
+DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
+DOMAIN,saas.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,safebrowsing.urlsec.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,samsung-com.112.2o7.net,REJECT,extended-matching,pre-matching
+DOMAIN,samsungads.com,REJECT,extended-matching,pre-matching
+DOMAIN,saxysec.com,REJECT,extended-matching,pre-matching
+DOMAIN,scs.openspeech.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdk-ab-config.qquanquan.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk-cache.video.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
+DOMAIN,sdk-track.66mobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.1rtb.net,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.ad.smaato.net,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.adhuanxiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.adx.adwangmai.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.beizi.biz,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.cferw.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.e.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.hzsanjiaomao.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.hzzfcm.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.markmedia.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.mobads.adwangmai.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.zhangyuyidong.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdkapi.cloooud.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkapp.uve.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkauth.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdkconf.avlyun.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkconfig.ad.intl.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkconfig.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkconfig.video.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdklog.zhangyuyidong.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdkoptedge.chinanetcenter.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkreport.e.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdktmp.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdownload.stargame.com,REJECT,extended-matching,pre-matching
+DOMAIN,search.ixigua.com,REJECT,extended-matching,pre-matching
+DOMAIN,search3-search.ixigua.com,REJECT,extended-matching,pre-matching
+DOMAIN,search5-search-hl.ixigua.com,REJECT,extended-matching,pre-matching
+DOMAIN,search5-search.ixigua.com,REJECT,extended-matching,pre-matching
+DOMAIN,securemetrics.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,securepubads.g.doubleclick.net,REJECT,extended-matching,pre-matching
+DOMAIN,sensors-log.dongqiudi.com,REJECT,extended-matching,pre-matching
+DOMAIN,sentry.music.163.com,REJECT,extended-matching,pre-matching
+DOMAIN,service.changhong.upgrade2.huan.tv,REJECT,extended-matching,pre-matching
+DOMAIN,service.vmos.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sf16-static.i18n-pglstatp.com,REJECT,extended-matching,pre-matching
+DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,shihuo-new.log.shihuocdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,shihuo.log.shihuocdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,shouji.sogou.com,REJECT,extended-matching,pre-matching
+DOMAIN,sigmob.com,REJECT,extended-matching,pre-matching
+DOMAIN,skdisplay.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,sl.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,slb-p2p.vcloud.ks-live.com,REJECT,extended-matching,pre-matching
+DOMAIN,smad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
+DOMAIN,smartad.10010.com,REJECT,extended-matching,pre-matching
+DOMAIN,smetrics.samsung.com,REJECT,extended-matching,pre-matching
+DOMAIN,sms.ads.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,sngmta.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,snowflake.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,ssapi.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,ssp.cloooud.com,REJECT,extended-matching,pre-matching
+DOMAIN,staging-notify.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,stat.dongqiudi.com,REJECT,extended-matching,pre-matching
+DOMAIN,stat.y.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,static-s.iqiyi.com,REJECT,extended-matching,pre-matching
+DOMAIN,static.ads-twitter.com,REJECT,extended-matching,pre-matching
+DOMAIN,statichf.shihuocdn.cn,REJECT,extended-matching,pre-matching
+DOMAIN,statics.woozooo.com,REJECT,extended-matching,pre-matching
+DOMAIN,stats.wp.com,REJECT,extended-matching,pre-matching
+DOMAIN,statsigapi.net,REJECT,extended-matching,pre-matching
+DOMAIN,stg-data.ads.heytapmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,stun.hitv.com,REJECT,extended-matching,pre-matching
+DOMAIN,success.ctobsnssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,supply.inmobicdn.net,REJECT,extended-matching,pre-matching
+DOMAIN,sv-video.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
+DOMAIN,syh-imp.cdnjtzy.com,REJECT,extended-matching,pre-matching
+DOMAIN,syh.zybang.com,REJECT,extended-matching,pre-matching
+DOMAIN,szbdyd.com,REJECT,extended-matching,pre-matching
+DOMAIN,t-adx.52qumao.com,REJECT,extended-matching,pre-matching
+DOMAIN,t-dsp.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,t.applovin.com,REJECT,extended-matching,pre-matching
+DOMAIN,t.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,t.teads.tv,REJECT,extended-matching,pre-matching
+DOMAIN,t.track.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,t002.ottcn.com,REJECT,extended-matching,pre-matching
+DOMAIN,t1.a.market.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,t1.teads.tv,REJECT,extended-matching,pre-matching
+DOMAIN,t2.a.market.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,t2.fancyapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,t3.a.market.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,t7z.cupid.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
+DOMAIN,tagtic.cn,REJECT,extended-matching,pre-matching
+DOMAIN,tangram.e.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,target.ads.jihuoniao.com,REJECT,extended-matching,pre-matching
+DOMAIN,tdc.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tdsdk.cpatrk.net,REJECT,extended-matching,pre-matching
+DOMAIN,tdsdk.xdrig.com,REJECT,extended-matching,pre-matching
+DOMAIN,telecome.cn,REJECT,extended-matching,pre-matching
+DOMAIN,telemetry.sdk.inmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tencent-dtv.m.cn.miaozhen.com,REJECT,extended-matching,pre-matching
+DOMAIN,test.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,test.e.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tj.b.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tj.video.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tk.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN,tk.statisticslinks.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmead.y.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmeadcomm.y.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmfmazu-wangka.m.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmfmazu.m.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmfsdk.m.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tmfsdktcpv4.m.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc0-bjlgy.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-aliec1.toutiaoapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-aliec2.bytedance.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-aliec2.toutiaoapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-alisc1.bytedance.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-alisc1.toutiaoapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-bjlgy.bytedance.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-bjlgy.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-bjlgy.toutiaoapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tobapplog.ctobsnssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,tpa-hcdn.iqiyi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tpc.googlesyndication-cn.com,REJECT,extended-matching,pre-matching
+DOMAIN,tpc.googlesyndication.com,REJECT,extended-matching,pre-matching
+DOMAIN,tr-asia.adsmoloco.com,REJECT,extended-matching,pre-matching
+DOMAIN,trace.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,trace.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracelog-debug.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracelog-debug.qquanquan.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracelog-debug.yunxish.com,REJECT,extended-matching,pre-matching
+DOMAIN,track.lc.quark.cn,REJECT,extended-matching,pre-matching
+DOMAIN,track.uc.cn,REJECT,extended-matching,pre-matching
+DOMAIN,tracker-prd.aldi.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,tracker.ai.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracker.gitee.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracking-adnet.vivo.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,tracking.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,tracking.rus.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,tuiguang.meitu.com,REJECT,extended-matching,pre-matching
+DOMAIN,tvapp.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,tvuser-ch.cedock.com,REJECT,extended-matching,pre-matching
+DOMAIN,tx-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,tx-kmpaudio.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,tx-p2p-pull.live-voip.com,REJECT,extended-matching,pre-matching
+DOMAIN,tx-p2p-v2.pull.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,tytx.m.cn.miaozhen.com,REJECT,extended-matching,pre-matching
+DOMAIN,tz.sec.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,uapi.ads.heytapmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,udc.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,udcm.yahoo.com,REJECT,extended-matching,pre-matching
+DOMAIN,uedas.qidian.com,REJECT,extended-matching,pre-matching
+DOMAIN,uhabo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ulog-sdk.gifshow.com,REJECT,extended-matching,pre-matching
+DOMAIN,ulogjs.gifshow.com,REJECT,extended-matching,pre-matching
+DOMAIN,ulogs.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,ulogs.umengcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN,umengacs.m.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,umengjmacs.m.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,umini.shujupie.com,REJECT,extended-matching,pre-matching
+DOMAIN,union-mlog.bigda.com,REJECT,extended-matching,pre-matching
+DOMAIN,union-record.oss-cn-zhangjiakou.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,upc.zztfly.com,REJECT,extended-matching,pre-matching
+DOMAIN,update.avlyun.sec.miui.com,REJECT,extended-matching,pre-matching
+DOMAIN,update.lejiao.tv,REJECT,extended-matching,pre-matching
+DOMAIN,update0.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,upgrade-update.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,uranus.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,us.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,usr-api.aiclk.com,REJECT,extended-matching,pre-matching
+DOMAIN,utoken.umeng.com,REJECT,extended-matching,pre-matching
+DOMAIN,v.110route.cn,REJECT,extended-matching,pre-matching
+DOMAIN,v.adintl.cn,REJECT,extended-matching,pre-matching
+DOMAIN,v.adx.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,v1-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,v2-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,v2-api-channel-launcher.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN,v2.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,v2.reachmax.cn,REJECT,extended-matching,pre-matching
+DOMAIN,v2mi.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,v3-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,v3.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,vd6.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,vi.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,video-ad.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN,video-dsp.pddpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,video.dispatch.tc.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,video.market.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,vipauth.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,vipgslb.hpplay.cn,REJECT,extended-matching,pre-matching
+DOMAIN,virusinfo-cloudscan-cn.heytapmobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,vlive.qqvideo.tc.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,volc.bj.ad.track.66mobi.com,REJECT,extended-matching,pre-matching
+DOMAIN,vungle.com,REJECT,extended-matching,pre-matching
+DOMAIN,w.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,w1.askwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,w1.gskwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,w1.kskwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,watson.microsoft.com,REJECT,extended-matching,pre-matching
+DOMAIN,watson.telemetry.microsoft.com,REJECT,extended-matching,pre-matching
+DOMAIN,wcp.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,weather-analytics-events.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,weather-community-drcn.weather.dbankcloud.cn,REJECT,extended-matching,pre-matching
+DOMAIN,webstat.qiumibao.com,REJECT,extended-matching,pre-matching
+DOMAIN,webview.unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN,widgets.outbrain.com,REJECT,extended-matching,pre-matching
+DOMAIN,widgets.pinterest.com,REJECT,extended-matching,pre-matching
+DOMAIN,wildcard.moatads.com.edgekey.net,REJECT,extended-matching,pre-matching
+DOMAIN,win.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wn.x.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,ws-keyboard.shouji.sogou.com,REJECT,extended-matching,pre-matching
+DOMAIN,ws.sj.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,ws.tapjoyads.com,REJECT,extended-matching,pre-matching
+DOMAIN,wv.inner-active.mobi,REJECT,extended-matching,pre-matching
+DOMAIN,wwads.cn,REJECT,extended-matching,pre-matching
+DOMAIN,wxa.wxs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxaintpcos.wxqcloud.qq.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN,wximg.wxs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxsmw.wxs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxsnsad.tc.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxsnsdy.tc.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxsnsdy.wxs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,wxsnsdythumb.wxs.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,xadsmartget.adgain.cn,REJECT,extended-matching,pre-matching
+DOMAIN,xc.gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,xcx.dcad01.com,REJECT,extended-matching,pre-matching
+DOMAIN,xiaomi-dtv.m.cn.miaozhen.com,REJECT,extended-matching,pre-matching
+DOMAIN,xlog.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,xlviiirdr.com,REJECT,extended-matching,pre-matching
+DOMAIN,xlviirdr.com,REJECT,extended-matching,pre-matching
+DOMAIN,xycdn.com,REJECT,extended-matching,pre-matching
+DOMAIN,yk-ssp-ad.cp31.ott.cibntv.net,REJECT,extended-matching,pre-matching
+DOMAIN,yk-ssp.ad.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,ykad-data.cp31.ott.cibntv.net,REJECT,extended-matching,pre-matching
+DOMAIN,ykad-data.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,ykad-gateway.youku.com,REJECT,extended-matching,pre-matching
+DOMAIN,ytx-file.110route.cn,REJECT,extended-matching,pre-matching
+DOMAIN,yumao.puata.info,REJECT,extended-matching,pre-matching
+DOMAIN,zeus.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN,zhihu-web-analytics.zhihu.com,REJECT,extended-matching,pre-matching
+DOMAIN,zjres-ad.kajicam.com,REJECT,extended-matching,pre-matching
+DOMAIN,zxid-m.mobileservice.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,1rtb.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,a.market.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adintl.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adsmoloco.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adx.adwangmai.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,data.hicloud.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ubixioe.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,vlion.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,yfanads.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad.sm.cn,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad.wtzw.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,monitor.music.qq.com,REJECT
+DOMAIN,stat.y.qq.com,REJECT
+DOMAIN,tmead.y.qq.com-NO-DROP,REJECT
+DOMAIN,oth.str.mdt.qq.com,REJECT
+DOMAIN,h.trace.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,p.l.qq.com,REJECT
+DOMAIN,us.l.qq.com,REJECT
+DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com-NO-DROP,REJECT
+DOMAIN-SUFFIX,imtmp.net,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN-SUFFIX,rqd.qq.com,REJECT
+DOMAIN-SUFFIX,wup.imtt.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,android.rqd.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,v.gdt.qq.com,REJECT
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT
+DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
+DOMAIN,xs.gdt.qq.com,REJECT
+IP-CIDR,120.222.240.171/32,REJECT,no-resolve
+DOMAIN-SUFFIX,adiu.amap.com,REJECT
+DOMAIN,aboard.apilocate.amap.com,REJECT
+DOMAIN,apiinit.amap.com,REJECT
+DOMAIN,icloud-amap.com,REJECT
+DOMAIN,logs.amap.com,REJECT
+DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
+DOMAIN-SUFFIX,logs.amap.com,REJECT
+DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
+DOMAIN-SUFFIX,page.amap.com,REJECT
+DOMAIN,optimus-ads.amap.com,REJECT
+DOMAIN,optimus-ads.amap.com.w.alikunlun.com,REJECT
+DOMAIN-SUFFIX,shouji.sougou.com,REJECT
+DOMAIN,u51.me,REJECT
+DOMAIN-SUFFIX,u51.me,REJECT
+DOMAIN-SUFFIX,apoll.m.taobao.com,REJECT
+DOMAIN-SUFFIX,h-adashx.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,w.m.taobao.com,REJECT
+DOMAIN,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,re.m.taobao.com,REJECT
+DOMAIN-SUFFIX,agoodm.m.taobao.com,REJECT
+DOMAIN-SUFFIX,ai.taobao.com,REJECT
+DOMAIN-SUFFIX,api.waptest.taobao.com,REJECT
+DOMAIN-SUFFIX,dsp.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,fav.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,m.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,mclick.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,re.taobao.com,REJECT
+DOMAIN-SUFFIX,redirect.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,simba.m.taobao.com,REJECT
+DOMAIN-SUFFIX,srd.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,temai.taobao.com,REJECT
+DOMAIN-SUFFIX,textlink.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,unitacs.m.taobao.com,REJECT
+DOMAIN-SUFFIX,acs4baichuan.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adashbc.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,adash-c.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,adashxgc.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,adashx4yt.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tns.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.mz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.tz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,stat.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,m-adash.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adashbc.m.taobao.com,REJECT
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+DOMAIN-SUFFIX,img-x.jd.com,REJECT
+DOMAIN-SUFFIX,du.jd.com,REJECT
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT
+DOMAIN-SUFFIX,cm.jd.com,REJECT
+DOMAIN-SUFFIX,jddebug.com,REJECT
+DOMAIN-SUFFIX,policy.jd.com,REJECT
+DOMAIN-SUFFIX,kepler.jd.com,REJECT
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
+DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
+DOMAIN-SUFFIX,mapi.m.jd.com,REJECT
+DOMAIN-SUFFIX,ad.3.cn,REJECT
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT
+DOMAIN,dns.jd.com,REJECT
+IP-CIDR,101.124.19.122/32,REJECT,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve
+DOMAIN-SUFFIX,m1.ad.10010.com,REJECT
+DOMAIN-SUFFIX,meituan.xn,REJECT
+DOMAIN-SUFFIX,meituan.yoga,REJECT
+DOMAIN-SUFFIX,meituangov.cn,REJECT
+DOMAIN-SUFFIX,report.meituan.com,REJECT
+DOMAIN-SUFFIX,analytics.meituan.net,REJECT
+DOMAIN-SUFFIX,wmlog.meituan.com,REJECT
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+DOMAIN-SUFFIX,dreport.meituan.net,REJECT
+DOMAIN-SUFFIX,d.meituan.net,REJECT
+DOMAIN,api.biliapi.com,REJECT
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,api.biliapi.net,REJECT
+DOMAIN,app.biliapi.net,REJECT
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker)))),REJECT
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+DOMAIN-KEYWORD,iyes.youku.com,REJECT
 
 [URL Rewrite]
 # 开屏实时接口：与规则层双保险，返回空字典让 App 直接跳过
@@ -53,9 +1241,7 @@ DOMAIN-SUFFIX,pddpic.com,DIRECT
 ^https://sdkaction\.biz\.weibo\.com _ reject
 ^https://tg-v\.jd\.com _ reject
 ^https://ef-dongfeng\.tanx\.com _ reject
-
 ^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch reject-200
-
 # ===== Version =====
 ^https?:\/\/2026.08.29/c415/v2.0.648 - reject-200
 # ===== 10 =====
@@ -868,6 +2054,47 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser - reject-200
 ^https:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId(?:\?|$) - reject-200
 ^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/.*?\/v\d\/(version|notice\?|top_notice\?|advert\?position=[^2]+) - reject-200
 ^https:\/\/cdngfwx\.gffunds\.com\.cn\/trade-pic\/app\/pic\/[^?]*_(?:kp)?ios\.(?:jpe?g|png|webp)(?:\?.*)?$ - reject
+# ---- 百度网盘去广告（源: misakayyds/shadowrocket-modules modules/BaiduNetdisk-AdBlock.sgmodule）----
+# 开屏、广告配置（核心）
+^https:\/\/pan\.baidu\.com\/api\/getconfig\? - reject-dict
+^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? - reject-dict
+# 弹窗、任务、活动、插件推荐
+^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? - reject-dict
+^https:\/\/pan\.baidu\.com\/act\/api\/activityentry\? - reject-dict
+^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? - reject-dict
+^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? - reject-dict
+^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? - reject-dict
+^https:\/\/pan\.baidu\.com\/buy\/ad\/(?:conf|get) - reject-dict
+^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/advertise - reject-dict
+# 游戏中心
+^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/user\?method=gamecenter - reject-dict
+^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key=gameCenter - reject-dict
+^https:\/\/pan\.baidu\.com\/act\/v2\/gamecenter\/ - reject-dict
+# 旧规则（保留，兼容旧版本 App）
+^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx - reject-dict
+^https:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad\? - reject-dict
+^https:\/\/pan\.baidu\.com\/act\/v\d\/(?:bchannel|welfare)\/list - reject-dict
+^https:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info - reject-dict
+^https:\/\/pan\.baidu\.com\/api\/useractivity\/activity - reject-dict
+^https:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/ - reject
+^https:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao - reject
+^https:\/\/update\.pan\.baidu\.com\/statistics - reject
+# ---- 哔哩哔哩增强（源: kokoryh/Script Surge/module/bilibili.sgmodule）----
+# ---- RedNote小红书（源: ifflagged/Romeo (iab0x00原仓已失效,镜像) Modules/Shadowrocket/iab0x00/RedBook.srmodule）----
+^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) - reject-dict
+^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? - reject-dict
+^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) - reject-dict
+^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) - reject-dict
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
+^https?:\/\/us\.l\.qq\.com\/exapp - reject
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ - reject
+^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd - reject
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 - reject
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 - reject
 
 [Map Local]
 # ===== 京东健康开屏 =====
@@ -876,6 +2103,40 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser - reject-200
 ^https?:\/\/images?\.spdbccc\.com\.cn\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/[^?]+\.(?:[jJ][pP][eE]?[gG])(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # [浦大喜奔开屏补充] 开屏/浮窗指纹（指纹后可跟 .PNG/.JPG 等扩展名；旧写法 (?:\?.*)?$ 会漏匹配）
 ^https?:\/\/images?\.spdbccc\.com\.cn\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/.+(?:E798|4038|0571|M511|V-008|g549|b0628|fg817|5w501|Jo341|Z4583|oo845|i4905|MY245|YU472|Y401|w428|s000|r9XQ2I911|AkoYHETX78630)(?:\.[^?\/]+)?(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# ---- 智行APP（源: fmz200/wool_scripts Surge/module/split/partZ/ZhiXingAPP.sgmodule）----
+# 开屏广告 影响携程部分功能正常运行，携程8.40.0以下的版本不受影响。如开启可自行添加主机名
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# ---- 哔哩哔哩增强（源: kokoryh/Script Surge/module/bilibili.sgmodule）----
+^https:\/\/app\.bilibili\.com\/x\/resource\/top\/activity data="https://raw.githubusercontent.com/kokoryh/Script/master/data/bili_activity.json" header="Content-Type: application/json"
+^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v\d\/ecommerce-user\/get_shopping_info\? data="https://raw.githubusercontent.com/kokoryh/Script/master/data/blank_dict.json"
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad/.*?\d{4}\.jpg data-type=tiny-gif status-code=200
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads data-type=tiny-gif status-code=200
+^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif data-type=text data=" " status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) data-type=tiny-gif status-code=200
+^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif status-code=200
+^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) data-type=tiny-gif status-code=200
+^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} data-type=tiny-gif status-code=200
+^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= data-type=tiny-gif status-code=200
+^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
 # ===== crunchyroll =====
@@ -914,6 +2175,24 @@ http-response ^https?:\/\/apps\.workair\.cn\/app\/version ads" ddgksf2013"
 # ===== xiaocanhuishenghuo =====
 http-response ^https:\/\/gw\.xiaocantech\.com\/rpc "vip_pop_up":0 "vip_pop_up":2
 http-response-jq ^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/api\/v\d\/config\/getConfigList\.do '.data |= map(select(.keyName | test("config\\.(ad|search|recommend)") | not))'
+# ---- RedNote小红书（源: ifflagged/Romeo (iab0x00原仓已失效,镜像) Modules/Shadowrocket/iab0x00/RedBook.srmodule）----
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ 'if (getpath([]) | has("data")) then (setpath(["data"]; {})) else . end'
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ 'if (getpath(["data"]) | has("items")) then (setpath(["data","items"]; [])) else . end'
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint 'if (getpath(["data"]) | has("hint_words")) then (setpath(["data","hint_words"]; [])) else . end'
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'if (getpath(["data"]) | has("queries")) then (setpath(["data","queries"]; [])) else . end'
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'if (getpath(["data"]) | has("hint_word")) then (setpath(["data","hint_word"]; {})) else . end'
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ 'del(.data)'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ 'del(.data)'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/ '.data.bannerList = []'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 '.data.recommends = [] | .data.items = [] | .data.next = false'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ '.data.cardList = []'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit '.data.sections = []'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0 '.data.bannerList = []'
+http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 '.data.visitedCircleList = []'
+
+[Header Rewrite]
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
 
 [Script]
 # --- 开屏：旧模块原有两条（保留作兜底） ---
@@ -941,14 +2220,12 @@ http-response-jq ^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/api\/v\
 # 关注流 friends/unread_friends、首页流 container_timeline(_unread/_topic)、分组流 groups、转发流 repost、
 # 详情页 extend、评论区 build_comments、用户主页 profile/container_timeline、视频流 community_tab/tiny_stream/video_mixtimeline
 微博信息流分段广告 = type=http-response,pattern=^https://api\.weibo\.cn/2/(statuses/((unread_)?friends_timeline|unread_friends_timeline|container_timeline|container_timeline_unread|container_timeline_topic|repost_timeline|extend|video_mixtimeline)|groups/timeline|comments/build_comments|container/get_item|profile/container_timeline|video/(community_tab|tiny_stream_video_list)),requires-body=true,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js
-
 酷安_开屏广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/init, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_推广广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/dataList, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_首页广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/indexV8, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_评论广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/replyList, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_商品推广 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/detail, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_酷品页推广 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\?.*title=%E9%85, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
-
 # ===== 369chuxing =====
 369chuxing_1 = type=http-response, pattern=^https?:\/\/api\.369cx\.cn\/v\d\/Splash\/GetSplashAd, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/dict.js
 # ===== 555 =====
@@ -1006,6 +2283,67 @@ Zhihu_27 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/commercial_a
 摩根资产管理去开屏_29 = type=http-response, pattern=^https:\/\/ecmob\.cifm\.com\/mall-fundcustom-server\/adinfo\/queryAdInfo(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/jpmorgan-startup-ad.js
 哔哩哔哩推荐流广告补充_30 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/splash\/(brand\/list|event\/list2?|list|show)(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-splash-ads.js
 哔哩哔哩推荐流广告补充_31 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-feed-ads.js
+# ---- 12306（源: fmz200/wool_scripts Surge/module/split/part1/12306.sgmodule）----
+12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, requires-body=true, timeout=60
+# ---- 百度网盘去广告（源: misakayyds/shadowrocket-modules modules/BaiduNetdisk-AdBlock.sgmodule）----
+baidunetdisk.feed = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/cardinfos\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js
+baidunetdisk.kingkong = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-kingkong.js
+# ---- 知乎App去广告（源: app2smile/rules module/zhihu.sgmodule）----
+知乎json = type=http-response,pattern=^https:\/\/(appcloud2\.zhihu\.com\/v3\/config$|www\.zhihu\.com\/api\/v4\/(answers\/\d+\/recommendations|articles\/\d+\/recommendation)|api\.zhihu\.com\/(topstory\/recommend|commercial_api\/(real_time_launch_v2|app_float_layer$)|questions\/\d+\/feeds\?|v4\/questions\/\d+\/answers\?)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/zhihu.js
+# ---- 哔哩哔哩增强（源: kokoryh/Script Surge/module/bilibili.sgmodule）----
+bilibili.skin = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?,requires-body=1,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bili-suit-diy.js
+bilibili.layout = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/(v2\/account\/(mine|myinfo\?)|resource\/show\/tab\/v2),requires-body=1,engine=jsc,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili_json.js
+bilibili.general = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/(splash\/(list|show)|feed\/index|search\/square),requires-body=1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili_json.js
+bilibili.live = type=http-response,pattern=^https:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom,requires-body=1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili_json.js
+bilibili.pgc = type=http-response,pattern=^https:\/\/api\.bilibili\.com\/pgc\/page\/(bangumi|cinema\/tab\?),requires-body=1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili_json.js
+bilibili.searchAll = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.defaultWords = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.popular = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.show\.v1\.Popular\/Index$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.dynAll = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.v1.view = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.view\.v1\.View\/(View|ViewProgress|TFInfo)$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.v1.viewUnite = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.viewunite\.v1\.View\/View$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.playView = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.playurl\.v1\.PlayURL\/PlayView$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.playerUnite = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.teenager = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.dmView = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmView$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+bilibili.mainList = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.main\.community\.reply\.v1\.Reply\/MainList$,requires-body=1,binary-body-mode=1,max-size=-1,engine=webview,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/bilibili.protobuf.js
+# ---- RedNote小红书（源: ifflagged/Romeo (iab0x00原仓已失效,镜像) Modules/Shadowrocket/iab0x00/RedBook.srmodule）----
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(v2\/note\/feed|v3\/note\/videofeed)\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(imagefeed|live_photo\/save), script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/(banner|hot)_list, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system_service\/config\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/(note\/widgets|user\/followings\/followfeed), script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/followfeed\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/(hint|trending)\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+小红书 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/iab0x00/RedBook/rednote.js, requires-body=true, timeout=60
+# ---- YouTube Enhance（源: chiypa/youtube-shadowrocket YouTube.Enhance.Shadowrocket.sgmodule）----
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}"
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback\?(?:[^&]+&)*ack(?:=[^&]*)?(?:&.*)?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js,argument="{"captionLang":"off"}"
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+# ---- 聚合去广告（源: memoryttt/shadowrocket-adblock dist/merged.sgmodule）----
+淘宝 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60
+淘宝 = type=http-response, pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60
+京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/freight\.xiaojukeji\.com\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/daijia\.kuaidadi\.com\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+滴滴出行 = type=http-response, pattern=^https?:\/\/daijia\.kuaidadi\.com:443\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+微信小程序个人中心净化 = type=http-response, pattern=^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60
+商品信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+定位地区页面的信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+个人主页 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+首页顶部频道菜单 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+商品详情页周边推荐 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+搜索结果信息流广告 = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+同城页横幅广告 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.weibo.cn, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com, sdkapp.uve.weibo.com, api.coolapk.com, 101.226.30.36, 124.70.90.16, 123.249.33.119, 117.184.40.141, 140.207.67.231, ossx-link.ztehome.com.cn, yuudnn.lz-qs.com, marki.markiapp.com, misc.eol.cn, app.yuebuy.cn, rfs-fitness.rfsvr.net, api.ssp.xcultur.com, www.biguotk.com, api.szy.cn, advertise.zhiduodev.com, api-tx.dsocial.xyz, lens.leoao.com, appapi.lvcchong.com, api.qeeniao.com, apicloud.zol.com.cn, p0.pipi.cn, 203.107.1.97, choicegw2.eastmoney.com, m.mynj.cn, vod.pipi.cn, gw.xiaocantech.com, mobile.iqihang.com, api.bevol.com, mystore-gw.watsonsvip.com.cn, mobile-consumer.jetour.com.cn, app.mval.qq.com, galaxy-app.geely.com, hoapp.juneyaoair.com, ap.dongdianqiu.com, t.wind.com.cn, acs.m.goofish.com, g-acs.m.goofish.com, beijing-gateway-customer.app-prod.bjev.com.cn, api2.yaduo.com, api.ireaderm.net, marketing-aibox.v.mitvos.com, ad.seeyouyima.com, data.hgold.cn, *ziben.com, *.zhijianmedia.cn, prod.zh.igpsport.com, apptec.leapmotor.cn, admin-app.edifier.com, ac1.dcloud.net.cn, *.weathercn.com, *.tianmu.mobi, *.ranfenghd.com, tiebac.baidu.com, adx.zuoyebang.com, www.hpoi.net.cn, www.ctm.net, yyfapi.huatu.com, pjlapi.paojd.cn, api.dnurse.com, sdk.tianmu.mobi, newsuperapp.ftms.com.cn, gw-app-gateway.gwmapp-w.com, *.zongheng.com, oneapp-api.faw-vw.com, creditcardapp.bankcomm.com, api.369cx.cn, api.xiaoheihe.cn, api.zcool.com.cn, api.livelab.com.cn, pinggai*.caixin.com, *.5eplay.com, app.duxiaoman.com, *.flyert.*, lop-proxy.jd.com, 101.227.139.118, i.zhaojinapp.com, patientgate.91160.com, iyes.youku.com, gateway.cotticoffee.com, app.jiantou8.com, www.123pan.com, api-access.pangolin-sdk-toutiao.*com, zjh5api.ott4china.com, napi.ithome.com, api.qd-metro.com, api.kurobbs.com, apiproxy.zuche.com, api.smart.jd.com, mobileapi.xiamenair.com, home.mi.com, apps.teamair.cn, cn-app.narwaltech.com, api2.picooc.com, file.mylyg.net, www.ahzs10000.com, api.qbb6.com, *.zdmimg.com, cdns.chinastock.com.cn, api.futunn.com, api.ireader.mobi, www.xqpark.cn, api.jk.cn, api.moomoo.com, api.ys7.com, cq11344-app-https-api-1.ictun.com, hxqapi.hiyun.tv, m-adphone.wenhua.com.cn, *.fenbi.com, api.medlive.cn, ad.mcloud.139.com, comapi.reader.qq.com, commontgw.reader.qq.com, fuwu.nhsa.gov.cn, compus.xiaofubao.com, *.ubixioe.com, bp-api.bestv.com.cn, app.ibuscloud.com, www.kujiale.com, mama.dxy.com, newapp2.szsmk.com, vidz.3hxq.cn, xapi.xinmanhua.net, jz.wacaijizhang.com, ads.closeli.cn, shop-api.retail.mi.com, gorgon.youdao.com, cdke.youdao.com, m.stock.pingan.com, *.1rtb.net, careapi.oclean.com, hc-ssp.sm.cn, apps.workair.cn, app-api.medsci.cn, ad.cj.sina.cn, api.merach.com, advertise.bczeducation.cn, notify.baicizhan.com, app.api.qjjfin.com, dynamicad.kfc.com.cn, ump.sz.creditcard.ecitic.com, *.didapinche.com, api.mcd.cn, comicapi.manhuashe.com, acs-m.freshippo.com, zjmbank.js96008.com, www.flyert.com, saad.ms.zhangyue.net, dj.palmestore.com, device-box.onethingpcs.com, *.anythinktech.com, api.xueqiu.com, 182.92.251.113, 101.201.175.228, switch.jumpvg.com, mobilepaas.abchina.com.cn, api-one-wscn.awtmt.com, restapi.iyunmai.com, maicai.api.ddxq.mobi, info.mina.mi.com, qadx.qinlinad.com, app-gateway.leisuapi.com, app.c.nf.migu.cn, app.flymodem.com.cn, hfapp-service.qweather.net, *.ahhhhfs.com, promotion.medlive.cn, mobads.baidu.com, entree-ws.igetget.com, axxd.xmseeyouyima.com, guide-acs.m.taobao.com, *.mting.info, ad.lofter.com, entry.ubixioe.com, adv.ccb.com, client-api-v2.oray.com, www.pansearch.me, td.cgmcare.cn, *.yuanfudao.com, wallpaper.soutushenqi.com, 140.179.224.63, ap.dongqiudi.com, apapia-sqk.manmanbuy.com, *.tipatipa.xyz, superapp.xgimi.com, mix-api.camera360.com, api1.34580.com, api.wmpvp.com, gateway.abite.com, rengine-platform.llsapp.com, 1jietu.com, bbs-api.miyoushe.com, tcmobileapi.17usoft.com, m.msyc.cc, mgw.mpaas.cn-hangzhou.aliyuncs.com, ytmsout.radio.cn, api.kmovie.gifshow.com, igetcool-gateway.igetcool.com, *.xbwpys.com, open-cms-api.quark.cn, ftapi.10jqka.com.cn, wxa.wxs.qq.com, evs.500.com, j1.pupuapi.com, dq.dxy.cn, m.you.163.com, open-cms-api.uc.cn, *.yuxueyuan.cn, pan-api.bitqiu.com, client.tujia.com, vip7.fzwdyy.cn, *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com, *cupid.iqiyi.com, gateway.36kr.com, shopapi.io.mi.com, tk.lanjiyin.com, gongdu.youshu.cc, api.21ec74.com, ztoread.ziroom.com, iphone.ac.qq.com, api.00bang.cn, app.hbooker.com, api.sfacg.com, newclient.map.baidu.com, api3.cls.cn, gateway-api.dushu365.com, jdread-api.jd.com, ms.jr.jd.com, bdsp-x.jd.com, dsp-x.jd.com, api.m.jd.com, router-app-api.jdcloud.com, app.homeinns.com, cdn-evone-ceph.echargenet.com, gg.caixin.com, app-gw.csdn.net, api.gameplus.qq.com, mrobot.pconline.com.cn, djcapp.game.qq.com, mxsa.mxbc.net, cn-acs.m.cainiao.com, zjdr666.com, api.caiyunapp.com, api.ahmobile.cn, emdcad*.eastmoney.com, api-sams.walmartmobile.cn, creditcardapp.bankcomm.cn, lban.spdb.com.cn, adapi.izuiyou.com, i.ys7.com, apps.api.ke.com, api.yonghuivip.com, gateway.shouqiev.com, res.pizzahut.com.cn, api.caijingmobile.com, 3g.csair.com, client-api.oray.com, bgw.xinyue.qq.com, api-new.app.acfun.cn, m.client.10010.com, open.fitdays.cn, gha.ghac.cn, sh-gateway.shihuo.cn, wcprd.hilton.com, ad.12306.cn, 103.91.210.141, adx-cn.anythinktech.com, js-ad.ayximgs.com, api.dangdang.com, pzoap.moedot.com, pipi.4kya.com, sdk.alibaba.com.ailbaba.me, tft-app.cdtft.cn, pan.baidu.com, yunbusiness.ccb.com, t1.market.xiaomi.com, api.m.mi.com, app.zhuanzhuan.com, api.cloud.189.cn, appwk.baidu.com, us.l.qq.com, open.e.kuaishou.com, mi.gdt.qq.com, adm.10jqka.com.cn, a.qiumibao.com, api.tipsoon.com, b.appsimg.com, ios.sspai.com, zconfig.alibabausercontent.com, api.touker.com, mpcs.suning.com, api.yangkeduo.com, easyreadfs.nosdn.127.net, sp.kaola.com, gw.kaola.com, mime.baidu.com, learn.chaoxing.com, mapi.dangdang.com, client.qunar.com, mpos-pic.helipay.com, dili.bdatu.com, wap.ngchina.cn, ih2.ireader.com, adpai.thepaper.cn, api.haohaozhu.cn, list-app-m.i4.cn, api.xiachufang.com, peisongapi.meituan.com, *gaoqingdianshi.com, *.kakamobi.cn, api.jxedt.com, slapi.oray.net, r.inews.qq.com, app.yinxiang.com, mapi.appvipshop.com, syh.zybang.com, cdn.cmgadx.com, api.internetofcity.cn, img.meituan.net, lcen.xiaote.net, venus.yhd.com, api.shenyin.name, mage*.if.qidian.com, god.gameyw.netease.com, m.ibuscloud.com, e.dangdang.com, app2.autoimg.cn, adproxy.autohome.com.cn, *.umetrip.com, explorer.tratao.com, overseas.weico.cc, 118.178.214.118, 120.241.*, dapis.mting.info, acs.m.taobao.com, open3.vistastory.com, ssp.dzh.com.cn, www.meituan.com, client.mail.163.com, api.izuiyou.com, appapi.huazhu.com, api.wfdata.club, interface*.music.163.com, api.psy-1.com, res.kfc.com.cn, security.wechat.com, weixin110.qq.com, app3.qdaily.com, daoyu.sdo.com, img.jiemian.com, ccsp-egmas.sf-express.com, *.laichon.com, app.ap.d3yuiw4.com, www.i3zh.com, api.yikaobang.com.cn, api-ad-product.huxiu.com, mob.mddcloud.com.cn, appactive.1234567.com.cn, rtbapi.douyucdn.cn, service.busi.inke.cn, gab.122.gov.cn, dispatcher.camera360.com, app.api.versa-ai.com, open.taou.com, api.taou.com, track.mm.taou.com, app.dewu.com, data-collector.soulapp.cn, api.gamer.com.tw, beta-api.crunchyroll.com, api.vistopia.com.cn, pss.txffp.com, helper.2bulu.com, 47.100.65.202, mapi.weibo.com, *.uve.weibo.com, new.vip.weibo.cn, tagit.hyhuo.com, top-widgets-api.xiaozujian.com, *mangaapi.manhuaren.*, apis.lifeweek.com.cn, support.you.163.com, yanxuan.nosdn.127.net, *.peopleapp.com, new-app-api.ylyk.com, gw.aihuishou.com, *.58cdn.com.cn, app.58.com, api.zhihu.com, res.xiaojukeji.com, 116.85.2.15, 116.85.2.14, 212.129.159.79, lchttpapi.xczim.com, business.msstatic.com, api.kkmh.com, api.jr.mi.com, guanyu.longfor.com, elemecdn.com, fuss10.elemecdn.com, www1.elecfans.com, m.tuniu.com, mapi.mafengwo.cn, api.xiaoyi.com, api.douban.com, otheve.beacon.qq.com, mapi.sfbest.com, api.mwee.cn, sso.ifanr.com, s3plus.meituan.net, flowplus.meituan.net, p*.meituan.net, wmapi.meituan.com, appconf.mail.163.com, dl-cu-hz.lechange.cn, fbchina.flipchina.cn, zone.guiderank-app.com, homefront.qunar.com, afd.baidu.com, ma-adx.ctrip.com, mbd.baidu.com, img.rr.tv, api.rr.tv, *.hoopchina.com, goblin.hupu.com, spclient.wg.spotify.com, 180.96.8.44, 125.215.147.40, mbasecc.bcs.cmbchina.com, mlife.cmbchina.com, intellicc.bcs.cmbchina.com, app.dsx.ac, cdngfwx.gffunds.com.cn, image.spdbccc.com.cn, images.spdbccc.com.cn, ecmob.cifm.com, app.bilibili.com, app.biliapi.net
+hostname = %APPEND% *.1rtb.net, *.58cdn.com.cn, *.5eplay.com, *.ahhhhfs.com, *.anythinktech.com, *.didapinche.com, *.ecoliving168.com, *.fenbi.com, *.flyert.*, *.googlevideo.com, *.hoopchina.com, *.kakamobi.cn, *.laichon.com, *.mting.info, *.peopleapp.com, *.qyfxgd.cn, *.ranfenghd.com, *.tianmu.mobi, *.tipatipa.xyz, *.ubixioe.com, *.umetrip.com, *.uve.weibo.com, *.weathercn.com, *.weilai555.com, *.xbwpys.com, *.yuanfudao.com, *.yuxueyuan.cn, *.zdmimg.com, *.zhijianmedia.cn, *.zongheng.com, *cupid.iqiyi.com, *gaoqingdianshi.com, *mangaapi.manhuaren.*, *ziben.com, 101.201.175.228, 101.226.30.36, 101.227.139.118, 103.91.210.141, 116.85.2.14, 116.85.2.15, 117.184.40.141, 118.178.214.118, 120.241.*, 123.249.33.119, 124.70.90.16, 125.215.147.40, 140.179.224.63, 140.207.67.231, 180.96.8.44, 182.92.251.113, 1jietu.com, 203.107.1.97, 212.129.159.79, 3g.csair.com, 47.100.65.202, a.qiumibao.com, ac1.dcloud.net.cn, acs-m.freshippo.com, acs.m.goofish.com, acs.m.taobao.com, ad.12306.cn, ad.cj.sina.cn, ad.lofter.com, ad.mcloud.139.com, ad.seeyouyima.com, adapi.izuiyou.com, adm.10jqka.com.cn, admin-app.edifier.com, adpai.thepaper.cn, adproxy.autohome.com.cn, ads.closeli.cn, adv.ccb.com, advertise.bczeducation.cn, advertise.zhiduodev.com, adx-cn.anythinktech.com, adx.zuoyebang.com, afd.baidu.com, amap-aos-info-nogw.amap.com, ap.dongdianqiu.com, ap.dongqiudi.com, apapia-sqk.manmanbuy.com, api-access.pangolin-sdk-toutiao.*com, api-ad-product.huxiu.com, api-new.app.acfun.cn, api-one-wscn.awtmt.com, api-sams.walmartmobile.cn, api-tx.dsocial.xyz, api.00bang.cn, api.21ec74.com, api.369cx.cn, api.ahmobile.cn, api.bevol.com, api.bilibili.com, api.caijingmobile.com, api.caiyunapp.com, api.cloud.189.cn, api.coolapk.com, api.dangdang.com, api.dnurse.com, api.douban.com, api.futunn.com, api.gameplus.qq.com, api.gamer.com.tw, api.haohaozhu.cn, api.internetofcity.cn, api.ireader.mobi, api.ireaderm.net, api.izuiyou.com, api.jk.cn, api.jr.mi.com, api.jxedt.com, api.kkmh.com, api.kmovie.gifshow.com, api.kurobbs.com, api.live.bilibili.com, api.livelab.com.cn, api.m.jd.com, api.m.mi.com, api.mcd.cn, api.medlive.cn, api.merach.com, api.moomoo.com, api.mwee.cn, api.psy-1.com, api.qbb6.com, api.qd-metro.com, api.qeeniao.com, api.rr.tv, api.sfacg.com, api.shenyin.name, api.smart.jd.com, api.ssp.xcultur.com, api.szy.cn, api.taou.com, api.tipsoon.com, api.touker.com, api.vistopia.com.cn, api.weibo.cn, api.wfdata.club, api.wmpvp.com, api.xiachufang.com, api.xiaoheihe.cn, api.xiaoyi.com, api.xueqiu.com, api.yangkeduo.com, api.yikaobang.com.cn, api.yonghuivip.com, api.ys7.com, api.zcool.com.cn, api.zhihu.com, api1.34580.com, api2.picooc.com, api2.yaduo.com, api3.cls.cn, apicloud.zol.com.cn, apiproxy.zuche.com, apis.lifeweek.com.cn, app-api.medsci.cn, app-gateway.leisuapi.com, app-gw.csdn.net, app.58.com, app.ap.d3yuiw4.com, app.api.qjjfin.com, app.api.versa-ai.com, app.biliapi.net, app.bilibili.com, app.c.nf.migu.cn, app.dewu.com, app.dsx.ac, app.duxiaoman.com, app.flymodem.com.cn, app.hbooker.com, app.homeinns.com, app.ibuscloud.com, app.jiantou8.com, app.mval.qq.com, app.yinxiang.com, app.yuebuy.cn, app.zhuanzhuan.com, app2.autoimg.cn, app3.qdaily.com, appactive.1234567.com.cn, appapi.huazhu.com, appapi.lvcchong.com, appcloud2.zhihu.com, appconf.mail.163.com, apps.api.ke.com, apps.teamair.cn, apps.workair.cn, apptec.leapmotor.cn, appwk.baidu.com, axxd.xmseeyouyima.com, b.appsimg.com, bbs-api.miyoushe.com, bdsp-x.jd.com, beijing-gateway-customer.app-prod.bjev.com.cn, beta-api.crunchyroll.com, bgw.xinyue.qq.com, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, bp-api.bestv.com.cn, business.msstatic.com, careapi.oclean.com, ccsp-egmas.sf-express.com, cdke.youdao.com, cdn-evone-ceph.echargenet.com, cdn.cmgadx.com, cdngfwx.gffunds.com.cn, cdns.chinastock.com.cn, choicegw2.eastmoney.com, client-api-v2.oray.com, client-api.oray.com, client.mail.163.com, client.qunar.com, client.tujia.com, cn-acs.m.cainiao.com, cn-app.narwaltech.com, comapi.reader.qq.com, comicapi.manhuashe.com, common.diditaxi.com.cn, commontgw.reader.qq.com, compus.xiaofubao.com, conf.diditaxi.com.cn, cq11344-app-https-api-1.ictun.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, ct.xiaojukeji.com, daijia.kuaidadi.com, daoyu.sdo.com, dapis.mting.info, data-collector.soulapp.cn, data.hgold.cn, device-box.onethingpcs.com, dili.bdatu.com, dispatcher.camera360.com, dj.palmestore.com, djcapp.game.qq.com, dl-cu-hz.lechange.cn, dns.jd.com, dq.dxy.cn, dsp-x.jd.com, dynamicad.kfc.com.cn, e.dangdang.com, easyreadfs.nosdn.127.net, ecmob.cifm.com, edith.xiaohongshu.com, elemecdn.com, emdcad*.eastmoney.com, entree-ws.igetget.com, entry.ubixioe.com, evs.500.com, explorer.tratao.com, fbchina.flipchina.cn, file.mylyg.net, flowplus.meituan.net, freight.xiaojukeji.com, ftapi.10jqka.com.cn, fuss10.elemecdn.com, fuwu.nhsa.gov.cn, g-acs.m.goofish.com, gab.122.gov.cn, galaxy-app.geely.com, gateway-api.dushu365.com, gateway.36kr.com, gateway.abite.com, gateway.cotticoffee.com, gateway.shouqiev.com, gg.caixin.com, gha.ghac.cn, goblin.hupu.com, god.gameyw.netease.com, gongdu.youshu.cc, gorgon.youdao.com, grpc.biliapi.net, guanyu.longfor.com, guide-acs.m.taobao.com, gw-app-gateway.gwmapp-w.com, gw.aihuishou.com, gw.kaola.com, gw.xiaocantech.com, hc-ssp.sm.cn, hd.xiaojukeji.com, helper.2bulu.com, hfapp-service.qweather.net, hoapp.juneyaoair.com, home.mi.com, homefront.qunar.com, hxqapi.hiyun.tv, i.ys7.com, i.zhaojinapp.com, igetcool-gateway.igetcool.com, ih2.ireader.com, image.spdbccc.com.cn, images.spdbccc.com.cn, img.jiemian.com, img.meituan.net, img.rr.tv, info.mina.mi.com, intellicc.bcs.cmbchina.com, interface*.music.163.com, ios.sspai.com, iphone.ac.qq.com, issuecdn.baidupcs.com, iyes.youku.com, j1.pupuapi.com, jdread-api.jd.com, js-ad.ayximgs.com, jz.wacaijizhang.com, lban.spdb.com.cn, lcen.xiaote.net, lchttpapi.xczim.com, learn.chaoxing.com, lens.leoao.com, line3-h5-mobile-api.biligame.com, list-app-m.i4.cn, lop-proxy.jd.com, m*.amap.com, m-adphone.wenhua.com.cn, m.client.10010.com, m.ctrip.com, m.ibuscloud.com, m.msyc.cc, m.mynj.cn, m.stock.pingan.com, m.tuniu.com, m.you.163.com, m1.ad.10010.com, ma-adx.ctrip.com, mage*.if.qidian.com, maicai.api.ddxq.mobi, mama.dxy.com, mapi.appvipshop.com, mapi.dangdang.com, mapi.mafengwo.cn, mapi.sfbest.com, mapi.weibo.com, marketing-aibox.v.mitvos.com, marki.markiapp.com, mbasecc.bcs.cmbchina.com, mbd.baidu.com, mgw.mpaas.cn-hangzhou.aliyuncs.com, mi.gdt.qq.com, mime.baidu.com, misc.eol.cn, mix-api.camera360.com, mlife.cmbchina.com, mob.mddcloud.com.cn, mobads.baidu.com, mobile-consumer.jetour.com.cn, mobile.iqihang.com, mobileapi.xiamenair.com, mobilepaas.abchina.com.cn, mpcs.suning.com, mpos-pic.helipay.com, mrobot.pconline.com.cn, ms.jr.jd.com, music.y.qq.com, mxsa.mxbc.net, mystore-gw.watsonsvip.com.cn, napi.ithome.com, ndstatic.cdn.bcebos.com, new-app-api.ylyk.com, new.vip.weibo.cn, newapp2.szsmk.com, newclient.map.baidu.com, newsuperapp.ftms.com.cn, notify.baicizhan.com, oneapp-api.faw-vw.com, open-cms-api.quark.cn, open-cms-api.uc.cn, open.e.kuaishou.com, open.fitdays.cn, open.taou.com, open3.vistastory.com, optimus-ads.amap.com, ossx-link.ztehome.com.cn, otheve.beacon.qq.com, overseas.weico.cc, p*.meituan.net, p0.pipi.cn, pan-api.bitqiu.com, pan.baidu.com, patientgate.91160.com, peisongapi.meituan.com, pinggai*.caixin.com, pipi.4kya.com, pjlapi.paojd.cn, poplayer.template.alibaba.com, prod.zh.igpsport.com, promotion.medlive.cn, pss.txffp.com, pzoap.moedot.com, qadx.qinlinad.com, r.inews.qq.com, rengine-platform.llsapp.com, res.kfc.com.cn, res.mall.10010.cn, res.pizzahut.com.cn, res.xiaojukeji.com, restapi.iyunmai.com, rfs-fitness.rfsvr.net, router-app-api.jdcloud.com, rtbapi.douyucdn.cn, s3plus.meituan.net, saad.ms.zhangyue.net, sdk.alibaba.com.ailbaba.me, sdk.tianmu.mobi, sdkapp.uve.weibo.com, security.wechat.com, service.busi.inke.cn, sh-gateway.shihuo.cn, shop-api.retail.mi.com, shopapi.io.mi.com, slapi.oray.net, sp.kaola.com, spclient.wg.spotify.com, sso.ifanr.com, ssp.dzh.com.cn, superapp.xgimi.com, support.you.163.com, switch.jumpvg.com, syh.zybang.com, t.wind.com.cn, t1.market.xiaomi.com, tagit.hyhuo.com, tcmobileapi.17usoft.com, td.cgmcare.cn, tft-app.cdtft.cn, tiebac.baidu.com, tk.lanjiyin.com, top-widgets-api.xiaozujian.com, track.mm.taou.com, ump.sz.creditcard.ecitic.com, update.pan.baidu.com, us.l.qq.com, venus.yhd.com, vidz.3hxq.cn, vip7.fzwdyy.cn, vod.pipi.cn, wallpaper.soutushenqi.com, wap.ngchina.cn, wbapp.uve.weibo.com, wcprd.hilton.com, weixin110.qq.com, wmapi.meituan.com, www.123pan.com, www.ahzs10000.com, www.biguotk.com, www.ctm.net, www.flyert.com, www.hpoi.net.cn, www.i3zh.com, www.kujiale.com, www.meituan.com, www.pansearch.me, www.xiaohongshu.com, www.xqpark.cn, www.zhihu.com, www1.elecfans.com, wxa.wxs.qq.com, xapi.xinmanhua.net, y.gtimg.cn, yanxuan.nosdn.127.net, youtubei.googleapis.com, ytmsout.radio.cn, yunbusiness.ccb.com, yuudnn.lz-qs.com, yyfapi.huatu.com, zconfig.alibabausercontent.com, zjdr666.com, zjh5api.ott4china.com, zjmbank.js96008.com, zone.guiderank-app.com, ztoread.ziroom.com

@@ -1,0 +1,65 @@
+[
+  {
+    "name": "12306",
+    "repo": "fmz200/wool_scripts",
+    "path": "Surge/module/split/part1/12306.sgmodule",
+    "sha256": "a10b863ec770d5224e85e6aa1a03ceba93c7be96eddfd5046d701495a32dda86",
+    "bytes": 750
+  },
+  {
+    "name": "智行APP",
+    "repo": "fmz200/wool_scripts",
+    "path": "Surge/module/split/partZ/ZhiXingAPP.sgmodule",
+    "sha256": "e099ca205c3002dd292e683cc5ac3d339f7f9ee52254a426f0e986206d169086",
+    "bytes": 817
+  },
+  {
+    "name": "百度网盘去广告",
+    "repo": "misakayyds/shadowrocket-modules",
+    "path": "modules/BaiduNetdisk-AdBlock.sgmodule",
+    "sha256": "cb4671f1a566c35eb26ffdb85c2ed412428e28aad34e492a25bd36b77fd3ce26",
+    "bytes": 5196
+  },
+  {
+    "name": "知乎App去广告",
+    "repo": "app2smile/rules",
+    "path": "module/zhihu.sgmodule",
+    "sha256": "91cdc117856fd4fa9075aeca800b8be6f1e5b3db3fd499b3aadf10d15e2fa8d8",
+    "bytes": 815
+  },
+  {
+    "name": "番茄小说去广告",
+    "repo": "QingRex/LoonKissSurge",
+    "path": "Surge/番茄小说去广告.sgmodule",
+    "sha256": "aa87d0c73512bdd72280c7deec8c37f08a6b2cd9baa6dfc61cbd9f15332bfb2b",
+    "bytes": 2853
+  },
+  {
+    "name": "哔哩哔哩增强",
+    "repo": "kokoryh/Script",
+    "path": "Surge/module/bilibili.sgmodule",
+    "sha256": "91448cf8c3ab0a3368f348804e84d43f29b3465307108a91030c738d8d46558f",
+    "bytes": 5136
+  },
+  {
+    "name": "RedNote小红书",
+    "repo": "ifflagged/Romeo (iab0x00原仓已失效,镜像)",
+    "path": "Modules/Shadowrocket/iab0x00/RedBook.srmodule",
+    "sha256": "ef94d644d6b70333da5047e3f2b0be714c631d3bdbf3615f9ced7d44a1707f79",
+    "bytes": 4335
+  },
+  {
+    "name": "YouTube Enhance",
+    "repo": "chiypa/youtube-shadowrocket",
+    "path": "YouTube.Enhance.Shadowrocket.sgmodule",
+    "sha256": "1f842b8a928138cc41bf2b793cd8a448c7b26aceaf150aba2240841a01d8da83",
+    "bytes": 1924
+  },
+  {
+    "name": "聚合去广告",
+    "repo": "memoryttt/shadowrocket-adblock",
+    "path": "dist/merged.sgmodule",
+    "sha256": "4498f376f8263be5cc1e5e558206f93d9cd1cd51bf6a805b3074c6d62f46c016",
+    "bytes": 95745
+  }
+]
