@@ -70,5 +70,13 @@
     "sha256": "2d203618e398d9534e06e785637df280a186da0d8298efd56fcc7d59801d9290",
     "bytes": 693,
     "note": "仅取去广告两条重写,VIP改写剔除;ad/config用reject-dict"
+  },
+  {
+    "name": "前程无忧",
+    "repo": "fmz200/wool_scripts",
+    "path": "Surge/module/split/partQ/51Job.sgmodule",
+    "sha256": "d2f1d160bc2152741aa1ebd91ac695c3442abbd6163e253c658461a2864c8174",
+    "bytes": 2353,
+    "note": "仅取URL Rewrite去广告部分(reject改reject-dict,img01放宽),不取脚本与屏蔽更新"
   }
 ]
