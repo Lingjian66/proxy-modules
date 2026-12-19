@@ -6,6 +6,9 @@
 
 
 [Rule]
+# 汽水音乐直连(自维护,防绕代理加载慢)
+DOMAIN-SUFFIX,qishui.com,DIRECT
+DOMAIN-SUFFIX,qishui.douyin.com,DIRECT
 # 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,bootrealtime.uve.weibo.com,REJECT
