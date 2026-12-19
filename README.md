@@ -11,15 +11,15 @@
 
 | 模块 | 说明 | raw 链接 |
 |---|---|---|
-| 合集精简版 | 微博 v2 + 酷安 + 懂车帝 v2，仅 6 个解密域名。Surge 大合集在 Nextin 里会拖慢全局并误伤锁证书 App（2026-12-03 实测），已剔除 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-lite.sgmodule |
+| 合集精简版 | 微博 v3 + 酷安 + 懂车帝 v2，仅 6 个解密域名。Surge 大合集在 Nextin 里会拖慢全局并误伤锁证书 App（2026-12-03 实测），已剔除 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-lite.sgmodule |
 | 主流版合集（Nextin 日常用这个） | 精简版 + 从大合集定点抽取的主流 App 条目（淘宝/天猫/菜鸟/闲鱼、京东、拼多多、美团/外卖、饿了么、飞猪、携程、滴滴、12306、豆瓣、知乎、米家/小米商城、转转、得物、大麦、CSDN、B站），共 37 个解密域名；微信/支付宝/银行/运营商域名一律不碰 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules-plus.sgmodule |
-| 全部模块合集（仅 Shadowrocket 用） | 微博 v2 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版；代价是只能整组启用/停用，不能按 App 单独开关。**不要在 Nextin 里导入这个** | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
+| 全部模块合集（仅 Shadowrocket 用） | 微博 v3 + 酷安 + 懂车帝 v2 + Surge 去开屏（移动修复版）的合并版；代价是只能整组启用/停用，不能按 App 单独开关。**不要在 Nextin 里导入这个** | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/all-modules.sgmodule |
 
 ## 单个模块（按 App 单独管理时用）
 
 | 模块 | 说明 | raw 链接 |
 |---|---|---|
-| 微博去开屏修复版 v2 | 微博开屏三层拦截 + 信息流分段广告过滤（2026-12-01 修复版） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/weibo-nosplash-v2.sgmodule |
+| 微博去开屏修复版 v3 | 微博开屏三层拦截 + 信息流分段广告过滤；搜索类接口不挂脚本（2026-12-19 修复热搜话题页打不开） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/weibo-nosplash-v3.sgmodule |
 | 酷安净化（墨鱼版脚本） | 酷安开屏/信息流/评论广告净化 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/coolapk-purify.sgmodule |
 | 懂车帝去开屏 v2 | 懂车帝开屏广告拦截 | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/dongchedi-nosplash-v2.sgmodule |
 | Surge 去开屏（移动修复版） | 通用去开屏合集，已剔除全部 10086 条目（原版会打死中国移动 App 账户接口） | https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/surge-nosplash-mobile-fix.sgmodule |

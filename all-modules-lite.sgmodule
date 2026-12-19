@@ -48,12 +48,11 @@ DOMAIN,ib.snssdk.com,REJECT,pre-matching
 微博发现页 = type=http-response,pattern=^https://api\.weibo\.cn/2/search/finder,requires-body=true,script-path=https://raw.githubusercontent.com/yisaings/surge/main/weibo/weibo-ad.js
 微博消息动态广告 = type=http-response,pattern=^https://api\.weibo\.cn/2/messageflow/notice,requires-body=true,script-path=https://raw.githubusercontent.com/yisaings/surge/main/weibo/weibo-ad.js
 微博搜索联想 = type=http-response,pattern=^https://api\.weibo\.cn/2/!/was/finder/searchbarchange,requires-body=true,script-path=https://raw.githubusercontent.com/yisaings/surge/main/weibo/weibo-ad.js
-微博搜索页猜你想搜 = type=http-response,pattern=^https://api\.weibo\.cn/2/cardlist,requires-body=true,script-path=https://raw.githubusercontent.com/yisaings/surge/main/weibo/weibo-ad.js
 # --- v2 新增：信息流分段广告（刷几条就插一段的那种推广） ---
 # 只挂 yisaings 没覆盖的时间线接口，避免与上面的脚本重复处理同一接口：
 # 关注流 friends/unread_friends、首页流 container_timeline(_unread/_topic)、分组流 groups、转发流 repost、
-# 详情页 extend、评论区 build_comments、用户主页 profile/container_timeline、视频流 community_tab/tiny_stream/video_mixtimeline、搜索流 searchall/search/container_*
-微博信息流分段广告 = type=http-response,pattern=^https://api\.weibo\.cn/2/(statuses/((unread_)?friends_timeline|unread_friends_timeline|container_timeline|container_timeline_unread|container_timeline_topic|repost_timeline|extend|video_mixtimeline)|groups/timeline|comments/build_comments|container/get_item|profile/container_timeline|video/(community_tab|tiny_stream_video_list)|searchall|search/(container_timeline|container_discover)),requires-body=true,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js
+# 详情页 extend、评论区 build_comments、用户主页 profile/container_timeline、视频流 community_tab/tiny_stream/video_mixtimeline
+微博信息流分段广告 = type=http-response,pattern=^https://api\.weibo\.cn/2/(statuses/((unread_)?friends_timeline|unread_friends_timeline|container_timeline|container_timeline_unread|container_timeline_topic|repost_timeline|extend|video_mixtimeline)|groups/timeline|comments/build_comments|container/get_item|profile/container_timeline|video/(community_tab|tiny_stream_video_list)),requires-body=true,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js
 
 酷安_开屏广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/init, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
 酷安_推广广告 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/dataList, script-path=https://github.com/ddgksf2013/Scripts/raw/master/coolapk.js, requires-body=true
