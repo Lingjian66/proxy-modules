@@ -2100,6 +2100,8 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser - reject-200
 # ---- 养基宝去广告（源: chen86860/scripts surge/modules/yangjibao.sgmodule，仅取去广告部分，VIP改写已剔除）----
 ^https?:\/\/app-api\.yangjibao\.com\/unify_ad - reject
 ^https?:\/\/app-api\.yangjibao\.com\/content\/v1\/ad\/config - reject-dict
+# ---- 12306开屏（自维护:广告接口直接空返回,替代脚本版）----
+^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList - reject-dict
 
 [Map Local]
 # ===== 京东健康开屏 =====
@@ -2289,7 +2291,6 @@ Zhihu_27 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/commercial_a
 哔哩哔哩推荐流广告补充_30 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/splash\/(brand\/list|event\/list2?|list|show)(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-splash-ads.js
 哔哩哔哩推荐流广告补充_31 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-feed-ads.js
 # ---- 12306（源: fmz200/wool_scripts Surge/module/split/part1/12306.sgmodule）----
-12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/scripts/12306.js, requires-body=true, timeout=60
 # ---- 百度网盘去广告（源: misakayyds/shadowrocket-modules modules/BaiduNetdisk-AdBlock.sgmodule）----
 baidunetdisk.feed = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/cardinfos\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js
 baidunetdisk.kingkong = type=http-response,pattern=^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-kingkong.js
