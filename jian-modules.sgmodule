@@ -9,12 +9,14 @@
 # 汽水音乐直连(自维护,防绕代理加载慢)
 DOMAIN-SUFFIX,qishui.com,DIRECT
 DOMAIN-SUFFIX,qishui.douyin.com,DIRECT
-# 领英走日本节点(自维护)
+# 领英图片走日本节点/主站跟首页(自维护)
 DOMAIN-SUFFIX,licdn.com,日本节点
-DOMAIN-SUFFIX,linkedin.com,日本节点
+DOMAIN-SUFFIX,linkedin.com,自选节点（兜底·跟首页）
 # 拉勾直连(自维护,尽量减少代理风险提示)
 DOMAIN-SUFFIX,lagou.com,DIRECT
 DOMAIN-SUFFIX,lagoustatic.com,DIRECT
+# 脉脉开屏域名拒绝(自维护,不解密防误伤评论区)
+DOMAIN,open.taou.com,REJECT
 # 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,bootrealtime.uve.weibo.com,REJECT
