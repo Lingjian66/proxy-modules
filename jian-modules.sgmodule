@@ -9,9 +9,9 @@
 # 汽水音乐直连(自维护,防绕代理加载慢)
 DOMAIN-SUFFIX,qishui.com,DIRECT
 DOMAIN-SUFFIX,qishui.douyin.com,DIRECT
-# 领英整体走美国节点(自维护)
-DOMAIN-SUFFIX,licdn.com,美国节点
-DOMAIN-SUFFIX,linkedin.com,美国节点
+# 领英整体走静态IP出口(自维护)
+DOMAIN-SUFFIX,licdn.com,静态IP出口
+DOMAIN-SUFFIX,linkedin.com,静态IP出口
 # 拉勾直连(自维护,尽量减少代理风险提示)
 DOMAIN-SUFFIX,lagou.com,DIRECT
 DOMAIN-SUFFIX,lagoustatic.com,DIRECT
