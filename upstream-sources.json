@@ -61,5 +61,13 @@
     "path": "dist/merged.sgmodule",
     "sha256": "4498f376f8263be5cc1e5e558206f93d9cd1cd51bf6a805b3074c6d62f46c016",
     "bytes": 95745
+  },
+  {
+    "name": "养基宝去广告",
+    "repo": "chen86860/scripts",
+    "path": "surge/modules/yangjibao.sgmodule",
+    "sha256": "2d203618e398d9534e06e785637df280a186da0d8298efd56fcc7d59801d9290",
+    "bytes": 693,
+    "note": "仅取去广告两条重写,VIP改写剔除;ad/config用reject-dict"
   }
 ]
