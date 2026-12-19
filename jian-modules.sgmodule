@@ -15,8 +15,6 @@ DOMAIN-SUFFIX,linkedin.com,美国节点
 # 拉勾直连(自维护,尽量减少代理风险提示)
 DOMAIN-SUFFIX,lagou.com,DIRECT
 DOMAIN-SUFFIX,lagoustatic.com,DIRECT
-# 脉脉开屏域名拒绝(自维护,不解密防误伤评论区)
-DOMAIN,open.taou.com,REJECT
 # 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,bootrealtime.uve.weibo.com,REJECT
