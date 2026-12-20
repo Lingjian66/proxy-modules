@@ -5,7 +5,7 @@
     "path": "Surge/module/split/part1/12306.sgmodule",
     "sha256": "a10b863ec770d5224e85e6aa1a03ceba93c7be96eddfd5046d701495a32dda86",
     "bytes": 750,
-    "note": "脚本改指自有仓库scripts/12306.js(开屏位0007返回无广告,原版假素材会停品牌页等跳过);同步时勿改回kokoryh原脚本"
+    "note": "合集里用自维护reject-dict重写(ad.12306.cn/ad/ser/getAdList),不用上游脚本行,也不用自有仓库scripts/12306.js(均实测停品牌页约两秒,简已接受);上游变化只更新校验值,除非新增脚本之外的去广告内容"
   },
   {
     "name": "智行APP",
@@ -60,8 +60,9 @@
     "name": "聚合去广告",
     "repo": "memoryttt/shadowrocket-adblock",
     "path": "dist/merged.sgmodule",
-    "sha256": "4498f376f8263be5cc1e5e558206f93d9cd1cd51bf6a805b3074c6d62f46c016",
-    "bytes": 95745
+    "sha256": "06c11845414f2a6f17f516ede49662f59ece72d64ca9d6556db11f66466f19fc",
+    "bytes": 95745,
+    "note": "上游每日自动合并,desc时间戳天天变导致sha天天变;比对时以规则内容为准,仅时间戳变化不算更新、不通知简。B站相关行(Script/Body/Map/Header/URL)剔除,只留kokoryh专用版;taou.com/10086行剔除"
   },
   {
     "name": "养基宝去广告",
