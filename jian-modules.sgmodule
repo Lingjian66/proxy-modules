@@ -1541,7 +1541,6 @@ https://dynamicad.kfc.com.cn/api/app5/homepage/ai/popup - reject-200
 # ===== kuaikan =====
 ^https?:\/\/api.kkmh.com\/v\d\/(ad|advertisement)\/ - reject-200
 # ===== ku'an =====
-^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch - reject-dict
 # ===== kanlixiang =====
 ^https?:\/\/api\.vistopia\.com\.cn\/api\/v\d\/home\/advertisement - reject
 # ===== kantianxia =====
@@ -2288,8 +2287,6 @@ jingxi_14 = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/api\?functi
 # ===== jingdong[invalid] =====
 jingdong_invalid_15 = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(hotWords|hotSearchTerms), requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/jd_json.js
 # ===== ku'an =====
-ku_an_16 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/(feed\/(replyList|detail)|main\/indexV8|dataList), requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js
-ku_an_17 = type=http-response, pattern=^https?:\/\/api.coolapk.com\/v6\/main\/init, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js
 # ===== kuake =====
 kuake_18 = type=http-response, pattern=^https?:\/\/open-cms-api\.(uc|quark)\.cn\/open-cms, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js
 # ===== nongyeyinhang =====
