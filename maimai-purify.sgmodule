@@ -1,0 +1,15 @@
+#!name=脉脉去广告
+#!desc=去除脉脉开屏广告、职位页面横幅、帖子推广卡片、信息流/评论区广告。从 Loon 可莉插件移植（规则源自可莉分享，脚本 fmz200）。需要 MITM 解密 open.taou.com。
+#!author=可莉 / fmz200（移植）
+
+[URL Rewrite]
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/adshow\? reject-dict
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/pay\/v5\/check_gift\? reject-dict
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/go_gossip_darwin\/external\/v2\/query_flow_cards\? reject-dict
+
+[Script]
+脉脉帖子末尾 = type=http-response,pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail_recommend_feeds\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js
+脉脉信息流评论 = type=http-response,pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js
+
+[MITM]
+hostname = %APPEND% open.taou.com, h3.open.taou.com
