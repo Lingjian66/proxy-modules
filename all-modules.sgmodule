@@ -4,6 +4,17 @@
 #!date=2026-12-03
 
 [Rule]
+# ===== 前置拦截（2026-12-26 补：HTTPDNS+广告平台，对应可莉两个置顶插件）=====
+DOMAIN-SUFFIX,httpdns.aliyuncs.com,REJECT
+DOMAIN-SUFFIX,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns.teg.tencent-cloud.net,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
 # 开屏广告主机：纯广告下发、无社交内容，直接拒绝（fmz200 与 miketoryan 均采用此法）
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,bootrealtime.uve.weibo.com,REJECT
