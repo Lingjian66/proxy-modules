@@ -60,8 +60,8 @@
     "name": "聚合去广告",
     "repo": "memoryttt/shadowrocket-adblock",
     "path": "dist/merged.sgmodule",
-    "sha256": "06c11845414f2a6f17f516ede49662f59ece72d64ca9d6556db11f66466f19fc",
-    "bytes": 95745,
+    "sha256": "4ace8ffd33a970800ab8a28c0e5c50cc0a268dd7fa7e67d7d29a033665491b8b",
+    "bytes": 96780,
     "note": "上游每日自动合并,desc时间戳天天变导致sha天天变;比对时以规则内容为准,仅时间戳变化不算更新、不通知简。B站相关行(Script/Body/Map/Header/URL)剔除,只留kokoryh专用版;taou.com/10086行剔除"
   },
   {
