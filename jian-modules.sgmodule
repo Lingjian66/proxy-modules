@@ -17,6 +17,8 @@ DOMAIN-SUFFIX,lagou.com,DIRECT
 DOMAIN-SUFFIX,lagoustatic.com,DIRECT
 # 微众银行直连(自维护,银行App不走代理:原配置/合集/China规则集均未覆盖webank.com,靠GEOIP兜底会漏FINAL绕首页节点)
 DOMAIN-SUFFIX,webank.com,DIRECT
+# 驴充充小程序直连(2026-12-28,充电小程序网络异常;官网域名cnlvcc.com,接口子域名一并覆盖)
+DOMAIN-SUFFIX,cnlvcc.com,DIRECT
 # 前程无忧广告域名拒绝(自维护)
 DOMAIN,appapi.51job.com,REJECT
 DOMAIN,appapi.51jobapp.com,REJECT
