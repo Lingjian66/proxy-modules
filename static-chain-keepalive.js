@@ -3,5 +3,5 @@
 $httpClient.get({
   url: "https://www.gstatic.com/generate_204",
   timeout: 8000,
-  node: "日本静态IP-103.5.248.188"
+  node: "X静态组"
 }, function () { $done(); });
