@@ -1,0 +1,10 @@
+#!name=滴滴去开屏（简用版）
+#!desc=只去滴滴开屏广告：拦截开屏素材预加载接口。首页横幅、弹窗、信息流一律不动。需要 MITM 解密 res.xiaojukeji.com。2027-01-02 按简要求从可莉全量版改出。
+#!author=jian
+
+[Rewrite]
+^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getPreload reject-200
+^https?:\/\/img-ys011\.didistatic\.com\/static\/ad_oss\/.*\.jpg reject-200
+
+[Mitm]
+hostname = res.xiaojukeji.com, img-ys011.didistatic.com

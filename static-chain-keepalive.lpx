@@ -1,0 +1,6 @@
+#!name=静态链保活
+#!desc=每10分钟经X静态组发一个204小请求，防止日本静态链长连接空闲被回收。失败静默。
+#!author=jian
+
+[Script]
+cron "*/10 * * * *" script-path=https://raw.githubusercontent.com/Lingjian66/proxy-modules/main/static-chain-keepalive.js, tag=静态链保活, timeout=15
